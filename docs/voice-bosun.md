@@ -1,9 +1,9 @@
-# Voice Ops: Talking To A Desk Of Agent Sessions
+# Voice Ops: Talking to a Desk of Agent Sessions
 
 <!-- site:summary -->
 
 Bosun is an open-mic voice line into one Claude Code session that is told to do no project work: it
-reads every agent session on the desk, relays the owner's words into the one that owns the work, and
+reads every agent session on the desk, relays what I say into the one that owns the work, and
 opens a new tab for new work. From 2026-10-27 to 2026-11-12 it carried 429 spoken requests over 121
 calls on 14 of the 17 days, and a Claude turn took a median 8.8 seconds. This chapter is the recipe:
 the brain's prompt, its voice rules, the wiring, a real transcript, what leaves the machine, and
