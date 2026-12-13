@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/fleet-lock.sh"
 
 # Run-dir resolution: explicit env > newest run (current symlink) > legacy flat dir.
-if [ -n "${CODEX_GOALS_DIR:-}" ]; then G="$CODEX_GOALS_DIR"
-elif [ -d "$HOME/.codex-goals/current" ]; then G="$HOME/.codex-goals/current"
+if [ -n "${CODEX_GOALS_DIR:-}" ]; then
+  G="$CODEX_GOALS_DIR"
+elif [ -d "$HOME/.codex-goals/current" ]; then
+  G="$HOME/.codex-goals/current"
 else G="$HOME/.codex-goals"; fi
 
 usage() {
@@ -20,13 +23,22 @@ sanitize_field() {
 upsert_result() (
   [ "$#" -eq 6 ] || usage
   local round="$1" project="$2" branch="$3" commit="$4" note="$5" status="$6"
-  local results lock_dir tmp attempt lock_owned=false
+  local results lock_file tmp
 
   case "$round" in
-    ''|*[!0-9]*) echo "ERR: round must be a positive integer (got '$round')" >&2; exit 1 ;;
+    '' | *[!0-9]*)
+      echo "ERR: round must be a positive integer (got '$round')" >&2
+      exit 1
+      ;;
   esac
-  [ "$round" -gt 0 ] || { echo "ERR: round must be positive" >&2; exit 1; }
-  [ -n "$project" ] || { echo "ERR: project must be non-empty" >&2; exit 1; }
+  [ "$round" -gt 0 ] || {
+    echo "ERR: round must be positive" >&2
+    exit 1
+  }
+  [ -n "$project" ] || {
+    echo "ERR: project must be non-empty" >&2
+    exit 1
+  }
 
   project="$(sanitize_field "$project")"
   branch="$(sanitize_field "$branch")"
@@ -36,19 +48,10 @@ upsert_result() (
 
   mkdir -p "$G"
   results="$G/results.tsv"
-  lock_dir="$G/results.tsv.lock"
-  attempt=0
-  until mkdir "$lock_dir" 2>/dev/null; do
-    attempt=$((attempt + 1))
-    if [ "$attempt" -ge 200 ]; then
-      echo "ERR: timed out waiting for results lock: $lock_dir" >&2
-      exit 1
-    fi
-    sleep 0.05
-  done
-  lock_owned=true
+  lock_file="$G/results.tsv.lock"
+  fleet_acquire_lock "$lock_file" || exit 1
+  trap 'rm -f "$lock_file"' EXIT
   trap 'exit 130' HUP INT TERM
-  trap 'if $lock_owned; then rmdir "$lock_dir" 2>/dev/null || true; fi' EXIT
 
   if [ ! -f "$results" ]; then
     printf 'round\tproject\tbranch\tcommit\tnote\tstatus\n' > "$results"

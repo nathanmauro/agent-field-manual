@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/fleet-lock.sh"
 
 # Run-dir resolution: explicit env > newest run (current symlink) > legacy flat dir.
-if [ -n "${CODEX_GOALS_DIR:-}" ]; then G="$CODEX_GOALS_DIR"
-elif [ -d "$HOME/.codex-goals/current" ]; then G="$HOME/.codex-goals/current"
+if [ -n "${CODEX_GOALS_DIR:-}" ]; then
+  G="$CODEX_GOALS_DIR"
+elif [ -d "$HOME/.codex-goals/current" ]; then
+  G="$HOME/.codex-goals/current"
 else G="$HOME/.codex-goals"; fi
 
 usage() {
-  cat >&2 <<'USAGE'
+  cat >&2 << 'USAGE'
 usage:
   fleet-spec.sh init <name> <path> <tier> <verify_cmd> <push_allowed> <danger> <default_branch>
   fleet-spec.sh get <name> <jq-path>
@@ -19,7 +22,7 @@ USAGE
 }
 
 need_jq() {
-  if ! command -v jq >/dev/null 2>&1; then
+  if ! command -v jq > /dev/null 2>&1; then
     echo "ERR: jq not found in PATH" >&2
     exit 1
   fi
@@ -37,7 +40,7 @@ json_quote() {
 
 normalize_bool() {
   case "$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')" in
-    true|1|yes) printf 'true\n' ;;
+    true | 1 | yes) printf 'true\n' ;;
     *) printf 'false\n' ;;
   esac
 }
@@ -65,8 +68,11 @@ spec_init() {
   fi
 
   case "$tier" in
-    prototype|production) ;;
-    *) echo "ERR: tier must be prototype or production (got '$tier')" >&2; exit 1 ;;
+    prototype | production) ;;
+    *)
+      echo "ERR: tier must be prototype or production (got '$tier')" >&2
+      exit 1
+      ;;
   esac
 
   push_bool="$(normalize_bool "$push_allowed")"
@@ -106,24 +112,15 @@ spec_get() {
 
 spec_set() (
   [ "$#" -ge 2 ] || usage
-  local name="$1" f expr tmp="" lock_dir attempt lock_owned=false
+  local name="$1" f expr tmp="" lock_file
   f="$(require_spec "$name")"
   shift
   expr="$*"
 
-  lock_dir="$G/$name.spec.lock"
-  attempt=0
-  until mkdir "$lock_dir" 2>/dev/null; do
-    attempt=$((attempt + 1))
-    if [ "$attempt" -ge 200 ]; then
-      echo "ERR: timed out waiting for spec lock: $lock_dir" >&2
-      exit 1
-    fi
-    sleep 0.05
-  done
-  lock_owned=true
+  lock_file="$G/$name.spec.lock"
+  fleet_acquire_lock "$lock_file" || exit 1
+  trap 'rm -f "$lock_file" ${tmp:+"$tmp"}' EXIT
   trap 'exit 130' HUP INT TERM
-  trap 'if [ -n "$tmp" ] && [ -e "$tmp" ]; then rm -f "$tmp"; fi; if $lock_owned; then rmdir "$lock_dir" 2>/dev/null || true; fi' EXIT
 
   tmp="$(mktemp "$G/$name.spec.json.XXXXXX")"
   if jq "$expr" "$f" > "$tmp"; then
@@ -140,9 +137,15 @@ spec_advance() {
   [ "$#" -eq 2 ] || usage
   local name="$1" round="$2"
   case "$round" in
-    ''|*[!0-9]*) echo "ERR: next round must be a positive integer (got '$round')" >&2; exit 1 ;;
+    '' | *[!0-9]*)
+      echo "ERR: next round must be a positive integer (got '$round')" >&2
+      exit 1
+      ;;
   esac
-  [ "$round" -gt 0 ] || { echo "ERR: next round must be positive" >&2; exit 1; }
+  [ "$round" -gt 0 ] || {
+    echo "ERR: next round must be positive" >&2
+    exit 1
+  }
 
   # Idempotent only while the target round is still planned. Never reset a
   # round that has already started after a conductor retry.

@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/fleet-lock.sh"
 
 # Commit the fleet-wide REVIEW -> RECON handoff only after every project mirror
 # has independently advanced. The transition is serialized and state.env is
 # replaced atomically so readers see either the old or the new global state.
 
-if [ -n "${CODEX_GOALS_DIR:-}" ]; then G="$CODEX_GOALS_DIR"
-elif [ -d "$HOME/.codex-goals/current" ]; then G="$HOME/.codex-goals/current"
+if [ -n "${CODEX_GOALS_DIR:-}" ]; then
+  G="$CODEX_GOALS_DIR"
+elif [ -d "$HOME/.codex-goals/current" ]; then
+  G="$HOME/.codex-goals/current"
 else G="$HOME/.codex-goals"; fi
 
 usage() {
@@ -19,7 +22,10 @@ expected_round="$1"
 next_round="$2"
 
 case "$expected_round:$next_round" in
-  *[!0-9:]*|:*|*:) echo "ERR: rounds must be positive integers" >&2; exit 1 ;;
+  *[!0-9:]* | :* | *:)
+    echo "ERR: rounds must be positive integers" >&2
+    exit 1
+    ;;
 esac
 expected_round=$((10#$expected_round))
 next_round=$((10#$next_round))
@@ -30,7 +36,7 @@ next_round=$((10#$next_round))
 
 state_file="$G/state.env"
 projects_file="$G/projects.json"
-lock_dir="$G/fleet-state.lock"
+lock_file="$G/fleet-state.lock"
 tmp=""
 lock_owned=false
 
@@ -39,25 +45,23 @@ cleanup() {
     rm -f "$tmp"
   fi
   if $lock_owned; then
-    rmdir "$lock_dir" 2>/dev/null || true
+    rm -f "$lock_file"
   fi
 }
 trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
 
-attempt=0
-until mkdir "$lock_dir" 2>/dev/null; do
-  attempt=$((attempt + 1))
-  if [ "$attempt" -ge 200 ]; then
-    echo "ERR: timed out waiting for fleet state lock: $lock_dir" >&2
-    exit 1
-  fi
-  sleep 0.05
-done
+fleet_acquire_lock "$lock_file" || exit 1
 lock_owned=true
 
-[ -f "$state_file" ] || { echo "ERR: state file not found: $state_file" >&2; exit 1; }
-[ -f "$projects_file" ] || { echo "ERR: projects file not found: $projects_file" >&2; exit 1; }
+[ -f "$state_file" ] || {
+  echo "ERR: state file not found: $state_file" >&2
+  exit 1
+}
+[ -f "$projects_file" ] || {
+  echo "ERR: projects file not found: $projects_file" >&2
+  exit 1
+}
 
 read_state_key() {
   local key="$1"
@@ -76,20 +80,26 @@ read_state_key() {
   ' "$state_file"
 }
 
-if ! mode="$(read_state_key MODE)" ||
-   ! current_round="$(read_state_key ROUND)" ||
-   ! phase="$(read_state_key PHASE)"; then
+if ! mode="$(read_state_key MODE)" \
+  || ! current_round="$(read_state_key ROUND)" \
+  || ! phase="$(read_state_key PHASE)"; then
   echo "ERR: state.env must contain exactly one MODE, ROUND, and PHASE" >&2
   exit 1
 fi
 
 case "$mode" in
-  PLAN|DO|FULL_AUTO) ;;
-  *) echo "ERR: invalid fleet mode in state.env: $mode" >&2; exit 1 ;;
+  PLAN | DO | FULL_AUTO) ;;
+  *)
+    echo "ERR: invalid fleet mode in state.env: $mode" >&2
+    exit 1
+    ;;
 esac
 
 case "$current_round" in
-  ''|*[!0-9]*) echo "ERR: invalid ROUND in state.env: $current_round" >&2; exit 1 ;;
+  '' | *[!0-9]*)
+    echo "ERR: invalid ROUND in state.env: $current_round" >&2
+    exit 1
+    ;;
 esac
 
 # A repeated call with the same arguments is a success only while the completed
@@ -106,7 +116,7 @@ if ! jq -e '
   type == "array" and length > 0 and
   all(.[]; (.name | type == "string" and length > 0 and (contains("/") | not))) and
   ((map(.name) | unique | length) == length)
-' "$projects_file" >/dev/null; then
+' "$projects_file" > /dev/null; then
   echo "ERR: projects.json must be a non-empty array with unique, slash-free names" >&2
   exit 1
 fi
@@ -123,7 +133,7 @@ while IFS= read -r name; do
     .current_round == $round and
     .status == "planned" and
     ([.branch_lineage[]? | select(((.merge_state // "") == "submitting" or (.merge_state // "") == "pending") and (.status // "") == "review")] | length == 0)
-  ' "$mirror" >/dev/null; then
+  ' "$mirror" > /dev/null; then
     echo "ERR: $name mirror must identify the project, be at round $next_round with status planned, and have no unresolved merge submission" >&2
     exit 1
   fi
