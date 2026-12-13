@@ -24,7 +24,8 @@ see [`portable-policy.md`](portable-policy.md).
 
 - Free: read, inspect, dry-run, and edit locally in your own checkout.
 - Proactive: commit a complete, verified unit (stage exact paths, keep unrelated dirty work) and
-  push to the branch's existing upstream after inspecting the outgoing range.
+  inspect the outgoing range. Push only a fast-forward to an existing upstream in a private
+  repo. Stop at the local commit for public repos, missing upstreams or divergent branches.
 - Explicit direction only: creating or changing remotes or upstreams, publishing a branch, PRs,
   merges, force-push, history rewrites, external messages, purchases, and access changes.
 - A named workflow can carry that direction. Selecting `FULL_AUTO` for a fleet run is the

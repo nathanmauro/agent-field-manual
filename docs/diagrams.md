@@ -4,6 +4,32 @@ These Mermaid diagrams show the operating patterns in this repository at a glanc
 reusable workflow shapes for three clients, Claude Code, Antigravity, and Codex, under one
 policy. They are intentionally public-safe: no private machine wiring, accounts, or project inventories.
 
+## The reply that raced a handoff
+
+A phone can display an old question long after the tab has changed. Follow the gap between
+the two session checks in [the case study](workflows/reply-to-a-session.md) or
+[run the example](../examples/reply-race/).
+
+```mermaid
+sequenceDiagram
+  participant Phone
+  participant Desk
+  participant Writer
+  Phone->>Desk: Answer, question revision, session and operation ID
+  Desk->>Desk: Reserve ID and check the question
+  Desk->>Desk: Read the current tab and verify its lineage
+  Desk->>Writer: Type only for this exact session
+  alt Tab changed again
+    Writer-->>Desk: Refused
+  else Session took the turn
+    Writer-->>Desk: Accepted
+  else Confirmation lost
+    Desk->>Desk: Mark unknown
+  end
+  Phone->>Desk: Repeat the same request
+  Desk-->>Phone: Return the saved outcome
+```
+
 ## Agentic Operating System
 
 ```mermaid
@@ -35,6 +61,8 @@ reaches every client, and authorization travels with delegated work as a quoted 
 [Claude And Codex Delegation](#claude-and-codex-delegation).
 
 ## Fleet Round
+
+The fleet is archived. This diagram preserves its review and merge checks.
 
 ```mermaid
 flowchart LR

@@ -5,6 +5,24 @@ All notable changes to this repo are recorded here. The format follows
 Entries before 2026-10-31 were backfilled from the git history. On 2026-11-01 the history was
 squashed into a single sanitized root commit, so this file is now the change record.
 
+## 2026-12-12
+
+- Rebuilt the [cover](README.md) around an actual reply race. The [index](docs/guide.md)
+  keeps the recipes, templates and retired experiments together.
+- Added a [six-case replay](examples/reply-race/) and offline tests to the public audit.
+  The [write-up](docs/workflows/reply-to-a-session.md) separates a confirmed turn from a lost
+  receipt and describes what happens if the terminal changes hands during a send.
+- Added [a camera review](docs/workflows/camera-review.md) and the
+  [recall and ticket audits](docs/concepts/handoffs-and-continuity.md). Updated the stack,
+  voice handoff, policy, project guide, skill examples and delegation notes.
+- Added an original series of tape recorder illustrations made with ImageGen. An operator
+  works between the reels on the cover. The memory chapter follows a single strand across
+  a wave of tape.
+
+## 2026-12-07
+
+- Revised the voice chapter’s introduction and title for the story edition.
+
 ## 2026-11-23
 
 The repo is renamed from `agentic-workflows` to `agent-field-manual`, the one consolidated public

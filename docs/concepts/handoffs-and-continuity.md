@@ -1,12 +1,34 @@
-# Handoffs And Continuity
+# Handoffs and continuity
 
-## The Problem
+<!-- site:summary -->
 
-Agent sessions end because of context limits, time limits, interruptions, or a natural stopping
-point. Without enough state to resume, the next session must infer the branch, touched files,
-verification status, live effects, and next useful action from incomplete evidence. With two
-engines in play, the next session may not even be the same client: Codex picks up what Claude Code
-left, or the reverse.
+I want the next agent to know why I ruled something out. I also want it to leave that decision
+alone until it matters. Two small audits changed how I handle both ends of a handoff.
+
+<!-- /site:summary -->
+
+![One person crosses a single strip of recording tape as a wave of it rises overhead](../assets/undertow.webp)
+
+## What I stopped saving and loading
+
+**November 23 · Automatic recall.** I tested a hook that looked for relevant history every time
+I sent a prompt. It could return up to three snippets. On a set of 30 real prompts it fired 21
+times. Here’s one scoring pass, grouped by how much the results helped.
+
+![Seven useful, thirteen neutral and thirty-four irrelevant snippets](../assets/recall.svg)
+
+I wanted at least 60% useful. This pass got 7 out of 54. The same project names appeared in
+useful and irrelevant results. Raising the score threshold didn’t clear the bar on this sample.
+I left the hook off. Now I ask for the project and the particular decision I need, then check
+the files that own the current behavior.
+
+**December 10 · Finished tickets.** I used to have agents open a completed issue for work they’d
+already finished. In a 30-day review, only 15 of 60 of those records were ever opened again.
+An open doesn’t tell me whether the ticket helped. It was enough to make me stop requiring one.
+
+I keep dated tasks and plans another session will pick up in Linear. The commit records the
+change. The handoff records the parts a diff can’t show, like a physical phone check I still owe
+or a failed test that also failed on the baseline.
 
 ## The Pattern
 
@@ -66,3 +88,4 @@ private account data do not belong in a handoff.
 - [`templates/local-adapters.example.json`](../../templates/local-adapters.example.json)
 - [Authorization provenance](authorization-provenance.md)
 - [Closeout and handoff](../workflows/closeout-and-handoff.md)
+- [When a reply follows a handoff](../workflows/reply-to-a-session.md)

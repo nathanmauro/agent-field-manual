@@ -5,6 +5,8 @@ Verbs: start, send, watch, stop (plus status and list). See
 docs/concepts/supervised-delegation.md for the contract and the exit-code table. Interactive
 multiplexer transports such as herdr-core (herdr-app + hc) can implement the same four verbs
 when a visible pane is preferred while keeping Codex rollout JSONL as the data plane.
+For a visible worker, prefer the space for its checkout. Outside git, use the deepest enclosing
+project folder. This headless runner needs only the working directory.
 
 No model is pinned here. --model, --effort, and --tier fall back to CODEX_MODEL, CODEX_EFFORT,
 and CODEX_TIER; when those are unset too, the Codex client default from the user's own

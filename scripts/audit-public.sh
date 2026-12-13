@@ -176,6 +176,9 @@ run_check "mcp result guard test: rewrite and trim" \
 run_check "lean tools test: offline contract" \
   bash tools/tests/test.sh
 
+run_check "reply replay: session changes, receipts and retries" \
+  node --test examples/reply-race/replay.test.js
+
 run_check "codex runner test: offline contract" \
   bash scripts/tests/test-codex-runner.sh
 run_check "audit test: patterns and placeholder exits" \

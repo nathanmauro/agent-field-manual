@@ -61,14 +61,14 @@ but after a compaction the guard re-arms and allows another full gate on a lossy
 A clean break is the turn ending (the `Stop` hook) or the person sending a prompt. Never
 mid-turn: `PostToolUse` only marks the session due or tells it to drain.
 
-At the clean break, if the session is due, at least 30 minutes old, and has made progress, the
+At the growth gate, once the session is 30 minutes old and has made progress, the
 `Stop` hook blocks once (`decision: block`) with the handoff instructions. That is the one place
 blocking a stop is right, because "continue and hand off" is exactly what you want. A marker
 per level plus `stop_hook_active` keeps it from looping.
 
 **Progress** means a commit since the session began, on any local branch, or an explicit
 `progress` mark for things git can't see. A session that has done nothing since its last handoff
-never rotates at the gate. That one rule prevents most rotation loops.
+never rotates at the gate. The absolute ceiling can still force a handoff without progress.
 
 ## Fire once per crossing
 
@@ -100,10 +100,21 @@ session before the new one starts. A `PreToolUse` hook denies writes from a froz
 file edits, commits and pushes. Without it, two sessions can write to the same checkout. The
 hook fails open on any error, so a bug in the guard never blocks real work.
 
-## Warn on thrash
+## When someone is still speaking
 
-A third launch in an hour, or a second handoff in a row with no progress, sends a warning and
-rotates anyway. Nothing ever stops a rotation; the warning is there so a person notices a loop.
+A turn can end while I’m still on a [voice call](../voice-bosun.md). The guard checks the call
+on that session before it moves the terminal. Speech within five minutes on an open call or
+a pending voice turn with a recent heartbeat defers the move. A stale pending turn ages out
+after fifteen minutes. I put a limit on the delay too. Ten minutes after reaching the absolute
+ceiling, the guard can move a busy call if the context is still at or above that ceiling.
+
+The last check matters. New work since the handoff cancels a pending clear. The replacement
+must be the session that clear actually created. If moving voice fails, the new session still
+gets its instructions. If I hung up in the meantime, the call stays over.
+
+A third launch in an hour or two consecutive handoffs without progress raises a warning.
+That’s a prompt to look for a loop. The [reply path](../workflows/reply-to-a-session.md)
+uses the same record of which session took over.
 
 ## What the handoff carries
 

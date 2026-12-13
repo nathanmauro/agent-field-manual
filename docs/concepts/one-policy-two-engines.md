@@ -4,10 +4,9 @@
 
 Running several coding agents on one machine means a global instruction file, a skill directory,
 and a set of hooks per client, and one more place for a rule to drift with every client added.
-This setup runs three: a primary builder, a swarm client for fan-out, and a second vendor kept as
-an on-request verifier. The rules that matter most (who commits, what needs a gate, where
-decisions get recorded) are exactly the ones that quietly diverge, because each client's guide
-gets edited in the moment, for the agent that was open.
+Claude Code and Codex can each lead a session. Antigravity can split work across a board.
+I used to update whichever agent’s guide I had open. That’s how the rules about who commits,
+which actions need permission and where to record decisions can quietly diverge.
 
 ## The Pattern
 
@@ -38,13 +37,10 @@ agents/
 
 ### Same rules, different lanes
 
-The rendered policy is identical in every client; what differs is the lane. Each client's own
-guide, outside the managed block, says what that client owns and when it hands work to another:
-the swarm client owns board-coordinated fan-out and hands deep single-repository builds to the
-primary builder in a fresh session; the second vendor runs only when the human names it. Lane
-rules live outside the managed block on purpose. They change when usage changes, and the shared
-rules (authorship, gates, authorization, continuity) must not churn with them. The routing itself
-is in [execution-path triage](execution-path-triage.md#the-engine-split).
+I can open a Codex session myself while telling Claude to call Codex only when I ask.
+Those rules belong in the client guides. They can change independently of the shared rules
+about authorship, permissions and continuity. See
+[execution-path triage](execution-path-triage.md#the-engine-split).
 
 ## How To Apply It
 

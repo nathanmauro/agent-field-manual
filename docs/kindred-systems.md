@@ -102,6 +102,14 @@ installer links the pack across clients, while the provenance ledger separates u
 files from local skills whose authority and validation live in the
 [skill registry](../templates/skill-registry.md).
 
+## Borrowing an idea
+
+I treat a writing skill differently from a vendored copy. My local drafting workflow draws
+on the editing checks in stop-slop and humanizer and the reader test in doc-coauthoring.
+I record those influences separately from copied code. A private writing sample can help
+test a draft without becoming an example in a public skill. Drafting grants no permission to
+send the result.
+
 ## Adding to this page
 
 A kindred system earns a place here by being public, independently built, and convergent on at

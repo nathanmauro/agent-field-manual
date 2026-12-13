@@ -34,8 +34,8 @@ can query on demand.
   correctness).
 - **An adversarial oracle on demand.** For a design fork or a high-stakes diff, the main loop
   sends the diff to a stateless, zero-tool specialist model with a red-team or architecture
-  prompt. It has no tools and no session history, so it reads the change the way an outsider
-  would. See [Execution-path triage](../../docs/concepts/execution-path-triage.md).
+  prompt. Pass only the relevant material. It has no tools or session history and reads as an
+  outsider. See [Execution-path triage](../../docs/concepts/execution-path-triage.md).
 - **The main loop owns git.** Agents never `git add`, commit, or push. The main loop commits with
   the human owner as sole author.
 
@@ -93,7 +93,7 @@ Customize [`templates/workflow.js`](templates/workflow.js) and pass it to the wo
 2. Optional: send the diff to the stateless oracle with a red-team prompt for a high-stakes
    change.
 3. Review the diff scope, re-run the proving command yourself, and commit exact paths with the
-   human owner as sole author and no model trailer.
+   human owner as sole author. Leave assistance and session metadata to the commit hook.
 4. Report the diff, the verdicts, and anything left for the human owner.
 
 ## Hard guardrails (put these in every implementer prompt)

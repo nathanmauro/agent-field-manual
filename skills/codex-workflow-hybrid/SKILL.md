@@ -27,7 +27,7 @@ runs as Codex tokens; Claude pays only for orchestration and an adversarial veri
 - **Claude verifies.** Verification is where Claude earns its tokens. A different model checking
   Codex's work catches what self-review misses.
 - **The conductor owns git.** The sandbox enforces it: the main loop makes every commit, so the
-  human owner stays sole author with no AI attribution.
+  human owner stays sole author. The project hook records assistance where configured.
 - **Everything on a branch.** Fully reversible; the outer Claude session is the boundary.
 
 ## The channel
@@ -135,7 +135,7 @@ Workflow tool. Its pipeline:
 2. **Review the diff scope** and re-run the proving command yourself. If it fails, send a fix
    turn to the same worker; a stopped worker refuses any later `send`.
 3. `codex-runner stop <name>` once the re-run passes.
-4. **Commit** as the human owner with no AI co-author or trailer.
+4. **Commit** as the human owner. Leave provenance trailers to the project hook.
 5. Report the diff, the verdicts, and what was deliberately left to the human owner.
 
 ## Hard guardrails (put these in every Codex prompt)

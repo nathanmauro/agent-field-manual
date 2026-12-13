@@ -11,7 +11,9 @@ nearest project guide override this when they are more specific.
   without new evidence, and do not turn a suggestion into a permission gate.
 - Reproduce before fixing. Verify changed UI, CLI, or app behavior through real use, not unit
   tests or screenshots alone.
-- Never hand-edit generated files; change the source and regenerate.
+- Change the source and regenerate derived files.
+- Start long-running servers under the machine’s service manager. Stop a process you started
+  by its own ID. Never match an entire application by name.
 
 ### Code style
 
@@ -25,7 +27,8 @@ nearest project guide override this when they are more specific.
 ### Git and authority
 
 - The human owner is sole author on every commit, PR, and merge. No model co-authorship or
-  generated-by lines.
+  generated-by lines. If the project records agent assistance, let its commit hook stamp the
+  model and session from the runtime. Never guess or type the provenance by hand.
 - A complete, verified unit may be committed proactively (stage exact paths, preserve unrelated
   dirty work) and pushed fast-forward only to the branch's existing upstream after inspecting the
   outgoing range. Commit, then stop before pushing when the repository is public, the branch has no
@@ -53,11 +56,16 @@ nearest project guide override this when they are more specific.
 
 ### Work, knowledge, continuity
 
-- The issue tracker owns execution: issues, priorities, status. Reconcile before creating. Log
-  meaningful finished work that had no issue as a done issue labeled `retroactive`.
-- The notes vault owns durable knowledge and unselected ideas. Link notes by stable URI, never by
-  a machine-specific path. When agent instructions, skills, hooks, or automation behavior change,
-  update the system changelog and run the downstream drift check across every affected surface.
+- Use the issue tracker for dated tasks and plans that span sessions. Check for an existing
+  issue first. Skip retrospective tickets for finished work and scheduled status rewrites.
+- Keep human prose and assets in plain notes. Leave live records in the system that owns
+  them. A shared view can point to those records without copying them into another store.
+- Before resuming a project, ask the memory adapter about the particular decision or handoff.
+  Check the answer against current files. Leave automatic per-prompt retrieval off.
+- Check the tool library before a bulk read. Load specialist skills only when their subject
+  comes up. Keep a persistent terminal session’s custom name when labeling a new task tab.
+- When instructions, hooks or automation change, record what changed and check the dependent
+  clients for drift. Keep the original source and downstream copies in sync.
 - The durable memory adapter owns agent evidence: one decision per capture with rejected
   alternatives and reasons, and a handoff breadcrumb (repo, branch, SHA, verification, next action)
   whenever stopping with open work, dirty state, rejected paths, or live-system effects that git

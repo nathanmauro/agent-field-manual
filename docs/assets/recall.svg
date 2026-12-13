@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 140" role="img"
+     aria-labelledby="title description">
+  <title id="title">Automatic recall, one mark per snippet</title>
+  <desc id="description">The 54 snippets from 30 prompts, grouped by rating. Seven useful,
+    thirteen neutral, thirty-four irrelevant.</desc>
+  <defs>
+    <pattern id="slots" width="15" height="46" patternUnits="userSpaceOnUse">
+      <rect width="3" height="46" fill="#f6ebda"/>
+    </pattern>
+  </defs>
+  <path fill="#f6ebda" d="M0 0H864V140H0Z"/>
+  <path fill="#e3440a" d="M27 49h105v45H27Z"/>
+  <path fill="#887866" d="M132 49h195v45H132Z"/>
+  <path fill="#261e19" d="M327 49h510v45H327Z"/>
+  <path fill="url(#slots)" transform="translate(27 49)" d="M0 0h810v45H0Z"/>
+  <g font-family="monospace" fill="#261e19" font-size="17" font-weight="bold">
+    <text x="29" y="35">07 USEFUL</text>
+    <text x="135" y="35">13 NEUTRAL</text>
+    <text x="330" y="35">34 IRRELEVANT</text>
+    <text x="834" y="122" text-anchor="end" font-weight="normal">30 PROMPTS / 54 SNIPPETS</text>
+  </g>
+</svg>

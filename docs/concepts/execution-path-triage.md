@@ -53,12 +53,11 @@ specified, or is not engineering work, matches nothing and goes straight to the 
 | Many independent workers across repos, the browser, or workspace ops    | native swarm     |
 | A finished diff                                                         | review           |
 
-A stateless oracle query invokes a deep-reasoning specialist model in a zero-tool, single-turn
-window with only the relevant context slices attached. Stripping tool and MCP schemas plus
-compliance boilerplate avoids re-billing 100k+ context tokens on every shell call and keeps the
-specialist focused on exact derivations, variable bounds, and falsifiable tests rather than
-hedging. Use a [council](council-review.md) instead when independent disagreement across providers
-is worth the extra cost.
+For a single difficult question I use a stateless specialist. I send the relevant facts,
+the uncertainty and what would disprove a proposed answer. It gets one turn and no tools.
+I check its reasoning against the code or a measurement in the original session. If the
+specialist is unavailable I report that gap. For independent opinions across providers,
+I use a [council](council-review.md).
 
 A delegated build isolates the implementer in a fresh context and hands the finished diff to
 separate verifier contexts that never saw the implementer's reasoning, with a stateless
@@ -76,21 +75,14 @@ it back to the primary builder as a delegated build. See [Native Swarms](native-
 
 ### The engine split
 
-The engine table answers "what kind of work is this"; the engine split answers "which client
-runs that kind". It is set from usage data, not preference, and revisited when the data moves.
-The current split is two primaries and one standby:
+The session I open and the workers it can call are separate choices. I can start in Codex
+or Claude Code. In a Claude-led session I keep delegated builds in fresh Claude contexts
+unless I ask for Codex by name. In a Codex-led session I can ask Claude for a review without
+handing it the checkout. Either way, a wide sweep can go to the swarm client.
 
-| Lane                                                        | Client                                        |
-| ----------------------------------------------------------- | --------------------------------------------- |
-| Deep single-repo builds, orchestration, delegated builds    | Primary builder                               |
-| First-principles derivation, strategy, adversarial red-team | Stateless oracle (same vendor as the builder) |
-| Native swarms, cross-repo ops, browser, workspace and cloud | Swarm client                                  |
-| Cross-vendor verification and the council's outside seat    | Second vendor, on request                     |
-
-The split moved once already, and the data moved it. Two days after the second vendor became
-opt-in its daily session count fell to zero and stayed there; over the following two days the
-swarm client ran 54 conversations, and 22 of its 56 most recent ones used the native swarm board.
-The concrete clients behind each lane are in the README's dated stack block.
+In November I described Codex as a standby. That came from counting a short stretch of
+sessions after changing the delegation rule. It described delegation better than it described
+the work I start myself. See the [dated setup](../../README.md#current-stack).
 
 ### The presentation
 

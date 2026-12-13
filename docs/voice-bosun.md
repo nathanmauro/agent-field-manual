@@ -10,6 +10,16 @@ the brain's prompt, its voice rules, the wiring, a real transcript, what leaves 
 what failed.
 <!-- /site:summary -->
 
+![A desk in a glass room above a city, with tape running across the bridge](assets/night-shift.webp)
+
+## What changed in December
+
+The numbers below describe the original dispatcher. One wrinkle since then was deciding what
+to do when the session needs a fresh context while I’m still talking. Ending a tool turn can
+be a terrible time to move the call. The [rotation rules](concepts/context-guard.md#when-someone-is-still-speaking)
+now account for speech and pending replies. I use the same desk from my phone, where
+[the tab I can see may already have changed hands](workflows/reply-to-a-session.md).
+
 ## The Pattern
 
 The obvious design for voice and coding agents is a voice assistant that does the work. That is

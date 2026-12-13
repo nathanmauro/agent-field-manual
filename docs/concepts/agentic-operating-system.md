@@ -30,7 +30,8 @@ research, review, and output triage when it improves latency or context quality.
 workers separate writable checkouts with disjoint ownership; if isolation is unavailable,
 serialize the writes.
 
-Gate by reversibility. Verified local commits and pushes to an existing upstream are routine.
+I commit verified changes locally. For a private repo I inspect the outgoing range before a
+fast-forward push to the existing upstream. For a public repo I stop at the local commit.
 Publication, merges, history rewrites, deployments, external messages, and access changes need
 explicit human direction, which a named workflow can carry within its stated bounds. Use a durable
 memory adapter to record decisions, observations, and handoffs without storing secrets or raw
@@ -65,4 +66,5 @@ especially dangerous because they change the world without a reviewable record.
 - [`templates/skill-registry.md`](../../templates/skill-registry.md)
 - [One policy, three clients](one-policy-two-engines.md)
 - [Supervised delegation](supervised-delegation.md)
+- [How the phone view reads several tools and checks a reply](../workflows/reply-to-a-session.md)
 - [Authorization provenance](authorization-provenance.md)

@@ -15,10 +15,10 @@ engine can lead; the same operating policy governs both
 - A durable memory adapter reachable over MCP. The reference is
   [Black Box](https://github.com/nathanmauro/black-box): typed decisions with rejected
   alternatives, handoffs with one next action, and projections, shared by Codex and Claude Code.
-- An issue tracker for execution state. The reference setup uses Linear and logs finished work
-  that had no issue as a `Done` issue labeled `retroactive`.
-- Codex lifecycle hooks: a session-start hook that recalls context, prompt and tool recording, a
-  debounced stop hook that finalizes the session record, and a formatter that runs on every patch.
+- A tracker for dated tasks and plans that span sessions. I use Linear. Finished work goes in
+  git and, where a later session needs more context, a handoff.
+- Optional local hooks for recording activity and formatting patches. The commands below are my
+  own shortcuts. You can follow the steps without installing them.
 
 ### Prompt file plus one-line alias
 
@@ -34,8 +34,10 @@ clients.
 
 ### Start
 
-1. The session-start hook recalls recent context for this project from the memory adapter, so
-   Codex opens with the last handoff instead of reconstructing it from git.
+1. Ask the memory adapter about a specific decision on this project. Check the answer against
+   the checkout. I stopped
+   [injecting history into every prompt](../concepts/handoffs-and-continuity.md#what-i-stopped-saving-and-loading).
+
 2. `$baton` answers "who touched this project last, and where does it stand?" It is a lookup, not
    judgment work, and it returns a fixed-format card:
 
@@ -72,14 +74,11 @@ clients.
    For a contested decision where independent disagreement across providers costs less than being
    wrong, `$council` runs independent opinions, anonymized cross-review, and a neutral synthesis
    (see [Council review](../concepts/council-review.md)).
-7. For a bounded review, plan, or second opinion from the other model, Codex starts Claude in a
-   managed pane with the `claude-remote` skill and carries the authorization record
-   (see [Claude from Codex](claude-from-codex.md)).
-8. When the work is a multi-piece build that should be orchestrated and cross-verified, Codex hands
-   it back to a Claude conductor running the hybrid build, or the lean build when self-review is an
-   accepted tradeoff (see [Codex from Claude](codex-from-claude.md)). Delegation over the
-   supervised channel follows the same contract regardless of who leads
-   (see [Supervised delegation](../concepts/supervised-delegation.md)).
+7. For a second opinion, pass the question and necessary evidence to a separate reviewer.
+   Use [Claude from Codex](claude-from-codex.md) when the review needs an interactive session.
+8. For a larger change, give each editing worker its own checkout or serialize the work.
+   The coordinator owns verification and git. See
+   [supervised delegation](../concepts/supervised-delegation.md).
 
 ### Resume
 
@@ -100,7 +99,7 @@ clients.
     next-session seed to paste into the following session. When the adapter is unreachable, it
     reports the blocker and what is needed to retry
     (see [Closeout and handoff](closeout-and-handoff.md)).
-11. `/prompts:ship` takes a verified branch to merged:
+11. When explicitly asked to publish and merge, `/prompts:ship` is my checklist.
     1. Inspect `git status` and separate unrelated dirty files from this change.
     2. Run the project's tests and `git diff --check`.
     3. Stage exact paths and commit with the human owner as sole author.
@@ -128,9 +127,10 @@ retry handle.
 
 ## Safety Gates
 
-- A complete, verified unit may be committed and pushed to the branch's existing upstream after
-  inspecting the outgoing range. PRs, merges, publishing a branch, creating or changing remotes,
-  force-push, and history repair need `/prompts:ship` or explicit direction every time.
+- Commit a complete, verified unit. Inspect the outgoing range before a private fast-forward
+  push to an existing upstream. Stop at the commit for a public repo, a missing upstream or
+  a divergent branch. PRs, merges, branch publication, remote changes, force-push and history
+  repair each need explicit direction.
 - Never share a checkout between concurrent writers; use separate worktrees or serialize.
 - Environment-visible claims (a service is up, a turn finished) need observation, and the answer
   comes from the system that owns that state, not from a memory timestamp.
