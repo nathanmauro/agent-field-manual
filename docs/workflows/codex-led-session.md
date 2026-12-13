@@ -87,7 +87,7 @@ clients.
    transcript or an existing seed and stays short. Deep uses one background pass over the full
    transcript and any directly linked handoff or decision events. Observer queries session
    lineage and correlated events first, through
-   [Agent Observatory](https://github.com/nathanmauro/agent-observatory), for cases with
+   [Agent Observatory](https://github.com/nathanmauro/agent-observatory) (archived), for cases with
    conflicting evidence, unclear authorship, or causes that span sessions; when that source is
    unavailable it says so and falls back to deep. Use it after a context reset, a crash, or a
    declared-messy restart where handing off and starting fresh beats fighting a polluted context.

@@ -45,6 +45,19 @@ work I was answering?**
 That last case is the one I’d try first in the [offline replay](../../examples/reply-race/).
 You can see the simulated terminal get the text and the sender get no confirmation.
 
+## Try the terminal check
+
+[Herd](https://github.com/nathanmauro/herd) exposes the check in step 3. Run `herd demo` to see
+fictional addresses. With a running Rex or Herdr backend, `herd --backend rex ls --fresh --json`
+or `herd --backend herdr ls --fresh --json` gives you the live `address` and `session` fields.
+
+A caller can pass the session it verified to `send --expect-session`. If the tab has changed
+hands, the caller must decide again. Herd cannot tell whether the original question is still
+open. The application that owns the question checks that revision.
+
+[Read the CLI contract](https://github.com/nathanmauro/herd/blob/main/docs/cli.md#addressing)
+or try the [offline replay](../../examples/reply-race/) to see both checks together.
+
 ## A second tap
 
 A page refresh used to put a working Send button back on screen while the first request was

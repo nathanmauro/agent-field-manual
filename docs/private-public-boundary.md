@@ -23,11 +23,10 @@ personal operating context.
 
 ## Published Elsewhere
 
-Some companion systems are public repos by the same author and may be named and linked:
-
-- [Black Box](https://github.com/nathanmauro/black-box): the durable memory adapter.
-- [Agent Island](https://github.com/nathanmauro/agent-island-public).
-- [Agent Observatory](https://github.com/nathanmauro/agent-observatory).
+The [session tools](guide.md#session-tools) have their own public repositories. Herd, Rex App,
+Salvo, turnfold, Black Box and Agent Signals can be named and linked here. Their public code
+does not include my live session lists, messages or handoff records. Agent Island and Agent
+Observatory remain available as archived references.
 
 Herdr, Linear, and Obsidian are third-party tools. They are named as tools, never with
 workspace, team, issue, vault, or note identifiers.

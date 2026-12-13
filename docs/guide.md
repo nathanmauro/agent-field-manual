@@ -49,11 +49,27 @@ its review and release checks. A useful place to start is the [sample board](../
 Then follow [one round](workflows/codex-fleet.md) through the [design](concepts/fleet-execution.md),
 [fleet skill](../skills/codex-fleet/SKILL.md) or [lean workflow](../skills/codex-workflow-lean/SKILL.md).
 
+## Session tools
+
+These projects work independently. Pick the one that answers the question in front of you.
+
+| Question                                     | Where to look                                                                                                      |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Which session needs me?                      | [Herd](https://github.com/nathanmauro/herd) lists Rex, Herdr and T3 Code sessions in a terminal.                   |
+| Can I answer from my phone?                  | [Rex App](https://github.com/nathanmauro/rex-app) connects to Rex and Herdr from a phone, tablet or second Mac.    |
+| What would cleanup remove?                   | [Salvo](https://github.com/nathanmauro/salvo) animates a fictional cleanup and can preview a live Herd plan.       |
+| Which command failed?                        | [turnfold](https://github.com/nathanmauro/turnfold) reads Claude Code and Codex transcripts.                       |
+| Why did we choose this approach?             | [Black Box](https://github.com/nathanmauro/black-box) keeps decisions, evidence and handoffs for the next session. |
+| Can my Mac alert me when a turn needs input? | [Agent Signals](https://github.com/nathanmauro/agent-signals) delivers notifications and can focus a Ghostty pane. |
+
+To try the workflow without installing any of them, run the [reply replay](../examples/reply-race/)
+and compare it with the [handoff example](../examples/durable-handoff/handoff.md).
+
 ## Related work
 
-I use [Black Box](https://github.com/nathanmauro/black-box) for shared memory,
-[Agent Island](https://github.com/nathanmauro/agent-island-public) for the Mac menu bar and
-[Agent Observatory](https://github.com/nathanmauro/agent-observatory) for session history.
+[Agent Island](https://github.com/nathanmauro/agent-island-public) and
+[Agent Observatory](https://github.com/nathanmauro/agent-observatory) are archived.
+They show earlier approaches to the menu bar and session history.
 [Kindred systems](kindred-systems.md) tracks what I borrowed and where I diverged.
 
 [Back to the cover](../README.md) · [What I publish](private-public-boundary.md) ·

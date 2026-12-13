@@ -7,6 +7,9 @@ squashed into a single sanitized root commit, so this file is now the change rec
 
 ## 2026-12-12
 
+- Mapped the [session tools](docs/guide.md#session-tools) to the questions they answer and
+  linked the [reply example](docs/workflows/reply-to-a-session.md#try-the-terminal-check)
+  to Herd’s session check.
 - Rebuilt the [cover](README.md) around an actual reply race. The [index](docs/guide.md)
   keeps the recipes, templates and retired experiments together.
 - Added a [six-case replay](examples/reply-race/) and offline tests to the public audit.

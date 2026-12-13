@@ -7,7 +7,8 @@ software. Here’s how I split up a job, check the result and pick it back up th
 I’ve included the tools, the failures and a few habits I dropped after measuring them.
 
 [Run an example](#one-reply-two-sessions) · [Copy my setup](#start-with-one-repo) ·
-[Browse the manual](docs/guide.md) · [Current stack](#current-stack)
+[Browse the manual](docs/guide.md) · [Session tools](docs/guide.md#session-tools) ·
+[Current stack](#current-stack)
 
 ## One reply, two sessions
 
@@ -32,6 +33,10 @@ nothing.
 
 [How I fixed the race](docs/workflows/reply-to-a-session.md) ·
 [Read the code](examples/reply-race/replay.js) · [Inspect the tests](examples/reply-race/replay.test.js)
+
+I use [Herd](https://github.com/nathanmauro/herd) to find a live terminal and check which
+session owns it before sending. [Rex App](https://github.com/nathanmauro/rex-app) lets me
+reach Rex and Herdr sessions from another device. The replay runs without either tool.
 
 ## Notes from my desk
 
@@ -81,6 +86,9 @@ Reviewed December 12, 2026. These are my local choices. The templates leave the 
 | Get a second opinion        | Mythos 5.2 for a single question with no tools, or a separate reviewer for a diff.                          |
 | Work away from the keyboard | A private phone view of the desk, Herdr for visible sessions and Bosun for voice.                           |
 | Pick up where I left off    | Git for changes, Black Box for decisions and handoffs, Linear for dated tasks and plans that span sessions. |
+
+For a visual tour, [Salvo](https://github.com/nathanmauro/salvo) turns projects into planets
+and sends superseded sessions into a black hole. Its demo uses fictional sessions.
 
 I keep the [shared rules](templates/portable-policy.md) in one place. The
 [manual index](docs/guide.md) covers the tools, diagrams, examples and retired experiments.
