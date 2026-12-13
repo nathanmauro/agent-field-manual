@@ -1,4 +1,4 @@
-![A tiny operator at a desk inside an exploded reel-to-reel tape recorder](docs/assets/control-room.webp)
+![Magnetic tape threads through an exploded reel-to-reel recorder](docs/assets/transport.webp)
 
 # Agent Field Manual
 
@@ -37,7 +37,7 @@ nothing.
 
 **I turned off automatic recall.** I tried feeding past decisions into each prompt. In one
 evaluation, 7 of the 54 snippets were useful. Now I ask [Black Box](https://github.com/nathanmauro/black-box)
-a specific question when I pick up a project. [See the evaluation](docs/concepts/handoffs-and-continuity.md#what-i-stopped-saving-and-loading).
+a specific question when I pick up a project. [Read the memory study](docs/concepts/handoffs-and-continuity.md).
 
 **Zooming in cost me a receiver.** In a lacrosse game I’m building,
 one agent changed the opening shot on phones. I wanted the player with the ball big enough to

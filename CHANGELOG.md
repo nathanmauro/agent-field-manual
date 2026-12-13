@@ -15,9 +15,9 @@ squashed into a single sanitized root commit, so this file is now the change rec
 - Added [a camera review](docs/workflows/camera-review.md) and the
   [recall and ticket audits](docs/concepts/handoffs-and-continuity.md). Updated the stack,
   voice handoff, policy, project guide, skill examples and delegation notes.
-- Added an original series of tape recorder illustrations made with ImageGen. An operator
-  works between the reels on the cover. The memory chapter follows a single strand across
-  a wave of tape.
+- Added an original series of tape recorder illustrations made with ImageGen. The cover
+  follows a strip of tape through an exploded recorder. The memory chapter follows a courier
+  across a wave of tape. The voice chapter puts the desk above a city at night.
 
 ## 2026-12-07
 
