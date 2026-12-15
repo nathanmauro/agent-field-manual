@@ -53,9 +53,6 @@ and relays my words. The first version tried to do the work itself. I used it fo
 [Listen in on eight turns](docs/voice-bosun.md#a-real-exchange) or
 [read the dispatcher’s instructions](templates/bosun-brain/CLAUDE.md).
 
-**A worker failed while editing this very repo.** The runner returned exit code 11. I kept
-the task, the result and the decision to stop. [Read the run](examples/supervised-delegation/).
-
 ## Start with one repo
 
 I start by writing down what an agent may change, how I’ll check it and what the next session

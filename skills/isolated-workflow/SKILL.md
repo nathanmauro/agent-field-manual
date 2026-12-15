@@ -5,8 +5,7 @@ description: >
   implementer builds a scoped change, separate-context reviewers verify it cold, and a fix agent
   repairs only real issues, all inside one model family. Use for "delegated build", "isolated
   build", "hand this to a worker", "build this in the background", or a multi-file ticket from
-  execution-path triage. Use codex-workflow-hybrid instead only when cross-vendor verification is
-  explicitly requested.
+  execution-path triage.
 ---
 
 > Public adaptation note: This skill is a sanitized public version of a private local workflow.
@@ -14,8 +13,8 @@ description: >
 > and replace the notification channel, issue tracker, and memory adapter with your own.
 >
 > Default since 2026-11-16: delegated builds run isolated same-vendor implementer and reviewer
-> contexts. The cross-vendor [`codex-workflow-hybrid`](../codex-workflow-hybrid/SKILL.md) stays
-> available as an explicit opt-in.
+> contexts. The cross-vendor [`codex-workflow-hybrid`](../codex-workflow-hybrid/SKILL.md) was
+> retired on 2026-12-14 and is kept for reference.
 
 # Isolated workflow (the conductor orchestrates, a fresh agent implements, others verify)
 
@@ -129,7 +128,7 @@ Four rules carried over from the cross-vendor hybrid, which learned them first:
 - If a stage returns an error or failure, report its observed reason without guessing the cause.
 - The verify budget is the price of the independent check; don't skip it to save tokens.
 
-## Compared with the hybrid
+## Compared with the retired hybrid
 
 | Property              | Isolated workflow           | Hybrid                                  |
 | --------------------- | --------------------------- | --------------------------------------- |

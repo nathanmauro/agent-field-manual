@@ -181,15 +181,19 @@ flowchart LR
   Commit --> Record
 ```
 
-Either engine can lead. Usually Claude Code conducts and Codex implements well-specified work, but
-a Codex-led session delegates to Claude Code the same way. Delegation does not transfer ownership
+Either engine can lead. Since 2026-12-14 a Claude-led build delegates to a fresh Claude context
+([isolated workflow](../skills/isolated-workflow/SKILL.md)), and Codex joins only when I name it, in
+its own visible tab. Delegation does not transfer ownership
 of truth or authority: the request carries the human's quoted approval and nothing more, the model
 that did not write the change verifies it, fixes go back to the same delegate, and only the
 conductor touches git. See [Authorization provenance](concepts/authorization-provenance.md),
 [Codex from Claude](workflows/codex-from-claude.md), and
-[Claude from Codex](workflows/claude-from-codex.md).
+[Claude from Codex](workflows/claude-from-codex.md), both retired 2026-12-14.
 
 ## Supervised Delegation
+
+Retired 2026-12-14. Kept because the contract explains the
+[failed run](../examples/supervised-delegation/).
 
 ```mermaid
 sequenceDiagram

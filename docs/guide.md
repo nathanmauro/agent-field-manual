@@ -12,8 +12,7 @@ templates are the pieces you can use on yours.
   and [skill registry](../templates/skill-registry.md).
 - **Keep a longer build on course.** [Living specs](concepts/living-specs.md),
   [spec template](../templates/project-spec.md) and [a Codex-led session](workflows/codex-led-session.md).
-- **Check what changed.** [A camera experiment](workflows/camera-review.md) and
-  [a worker that reported failure](../examples/supervised-delegation/).
+- **Check what changed.** [A camera experiment](workflows/camera-review.md).
 
 ## Give another agent a piece
 
@@ -21,12 +20,9 @@ templates are the pieces you can use on yours.
   [workflow code](../skills/isolated-workflow/templates/workflow.js) and an
   [offline replay of its review loop](../examples/isolated-build/).
 - **A broad sweep.** [Native swarms](concepts/native-swarms.md) and checkout isolation.
-- **A different client.** [Claude from Codex](workflows/claude-from-codex.md) with the
-  [interactive launcher](../skills/claude-remote/SKILL.md), or
-  [Codex from Claude](workflows/codex-from-claude.md) with the
-  [hybrid workflow](../skills/codex-workflow-hybrid/SKILL.md).
-- **A worker you can supervise.** [Protocol and exit codes](concepts/supervised-delegation.md),
-  [headless runner](../scripts/codex-runner) and [permission across handoffs](concepts/authorization-provenance.md).
+- **A different client.** Only when I name it, and then in its own visible terminal tab with
+  the task as its first prompt, opened with [Herd](https://github.com/nathanmauro/herd).
+- **Carry the approval.** [Permission across handoffs](concepts/authorization-provenance.md).
 - **A close call.** [Council review](concepts/council-review.md), [sample debate](../examples/council-review/transcript.md)
   and [skill](../skills/council/SKILL.md). Bring your own council runner.
 
@@ -49,6 +45,14 @@ On November 21 I archived the multi-project fleet and the lean build. The code i
 its review and release checks. A useful place to start is the [sample board](../examples/fleet-round/board.txt).
 Then follow [one round](workflows/codex-fleet.md) through the [design](concepts/fleet-execution.md),
 [fleet skill](../skills/codex-fleet/SKILL.md) or [lean workflow](../skills/codex-workflow-lean/SKILL.md).
+
+On December 14 I retired the cross-vendor channel, because I wasn't using it: the
+[hybrid build](../skills/codex-workflow-hybrid/SKILL.md), the
+[Claude launcher](../skills/claude-remote/SKILL.md), the [headless runner](../scripts/codex-runner)
+and its [contract](concepts/supervised-delegation.md). The files and tests are unchanged. The
+[run that stopped on exit code 11](../examples/supervised-delegation/) shows the contract at work,
+and [Codex from Claude](workflows/codex-from-claude.md) and
+[Claude from Codex](workflows/claude-from-codex.md) describe how the two were driven.
 
 ## Session tools
 

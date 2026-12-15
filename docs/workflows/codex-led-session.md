@@ -75,10 +75,9 @@ clients.
    wrong, `$council` runs independent opinions, anonymized cross-review, and a neutral synthesis
    (see [Council review](../concepts/council-review.md)).
 7. For a second opinion, pass the question and necessary evidence to a separate reviewer.
-   Use [Claude from Codex](claude-from-codex.md) when the review needs an interactive session.
+   When the review needs an interactive session, open Claude in its own visible terminal tab.
 8. For a larger change, give each editing worker its own checkout or serialize the work.
-   The coordinator owns verification and git. See
-   [supervised delegation](../concepts/supervised-delegation.md).
+   The coordinator owns verification and git.
 
 ### Resume
 
