@@ -67,7 +67,7 @@ separate verifier contexts that never saw the implementer's reasoning, with a st
 adversarial oracle available on demand for high-stakes forks. By default this stays inside one
 model family (an isolated same-vendor workflow). Codex runs only when the human names it, and
 then in its own visible terminal tab with the task as its first prompt, where the human can watch
-and steer it. That replaced a [supervised channel](supervised-delegation.md) on 2026-12-14; see
+and steer it. That replaced a supervised worker channel on 2026-12-14; see
 the retirement cadence below. Any client can run the gate; the question is the same across
 clients, only the invocation syntax differs.
 
@@ -185,7 +185,7 @@ the tool off the active surface. A row nobody uses is noise that every agent sti
 An engine change starts the clock too. The cross-vendor engine went opt-in on 2026-11-16, so the
 tools built mainly to drive it joined an existing watch item on a list due for review on
 2026-11-30: the [multi-project fleet](fleet-execution.md), the shell-supervised worker bus behind
-[supervised delegation](supervised-delegation.md), and a launcher that sprays queued tasks into
+supervised delegation, and a launcher that sprays queued tasks into
 parallel sessions. The usage data made the call early, on 2026-11-21: the fleet, the leanest
 cross-vendor build skill, and the spray launcher had zero real uses since the switch and were
 archived as reference. The worker bus stayed, because it was the only transport for the opt-in
@@ -266,8 +266,6 @@ allowed to touch.
 
 ## Related
 
-- [Supervised Delegation](supervised-delegation.md): the cross-vendor channel this setup used
-  until 2026-12-14.
 - [Council Review](council-review.md): the path for decisions that are costly if wrong.
 - [Handoffs and Continuity](handoffs-and-continuity.md): what a phase-boundary handoff writes.
 - [Native Swarms](native-swarms.md): board-coordinated fan-out and the isolation rule.
@@ -275,5 +273,3 @@ allowed to touch.
 - [One Policy, Three Clients](one-policy-two-engines.md): the shared rules every client triages
   under.
 - [Fleet Execution](fleet-execution.md): PLAN, DO, and FULL_AUTO across several projects.
-- [Codex from Claude](../workflows/codex-from-claude.md): the cross-vendor build, as it ran over
-  that channel.

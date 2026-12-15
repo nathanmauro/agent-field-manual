@@ -13,8 +13,8 @@ description: >
 > and replace the notification channel, issue tracker, and memory adapter with your own.
 >
 > Default since 2026-11-16: delegated builds run isolated same-vendor implementer and reviewer
-> contexts. The cross-vendor [`codex-workflow-hybrid`](../codex-workflow-hybrid/SKILL.md) was
-> retired on 2026-12-14 and is kept for reference.
+> contexts. The cross-vendor hybrid it replaced was deleted
+> on 2026-12-14.
 
 # Isolated workflow (the conductor orchestrates, a fresh agent implements, others verify)
 
@@ -128,7 +128,7 @@ Four rules carried over from the cross-vendor hybrid, which learned them first:
 - If a stage returns an error or failure, report its observed reason without guessing the cause.
 - The verify budget is the price of the independent check; don't skip it to save tokens.
 
-## Compared with the retired hybrid
+## Compared with the deleted hybrid
 
 | Property              | Isolated workflow           | Hybrid                                  |
 | --------------------- | --------------------------- | --------------------------------------- |

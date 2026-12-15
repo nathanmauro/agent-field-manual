@@ -140,8 +140,6 @@ retry handle.
 
 ## Related
 
-- [Codex from Claude](codex-from-claude.md)
-- [Claude from Codex](claude-from-codex.md)
 - [Closeout and handoff](closeout-and-handoff.md)
 - [Handoffs and continuity](../concepts/handoffs-and-continuity.md)
 - [One policy, three clients](../concepts/one-policy-two-engines.md)

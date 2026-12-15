@@ -124,8 +124,6 @@ run_check "json validation: local adapters" \
 run_check "xml validation: svg assets" \
   xml_parse_quiet docs/assets/*.svg
 
-run_check "bash syntax: claude remote" \
-  bash -n skills/claude-remote/scripts/start-claude-remote
 run_check "bash syntax: codex fleet launcher" \
   bash -n skills/codex-fleet/start-fleet.sh
 run_check "bash syntax: codex fleet init" \
@@ -151,14 +149,10 @@ run_check "bash syntax: codex fleet spec" \
 
 run_check "node syntax: codex fleet recon" \
   node --check skills/codex-fleet/recon-workflow.js
-run_check "node syntax: hybrid workflow" \
-  node --check skills/codex-workflow-hybrid/templates/workflow.js
 run_check "node syntax: lean workflow" \
   node --check skills/codex-workflow-lean/templates/workflow.js
 run_check "node syntax: isolated workflow" \
   node --check skills/isolated-workflow/templates/workflow.js
-run_check "python syntax: codex runner" \
-  py_syntax scripts/codex-runner
 run_check "python syntax: prose placeholders" \
   py_syntax scripts/prose-placeholders.py
 
@@ -181,8 +175,6 @@ run_check "reply replay: session changes, receipts and retries" \
 run_check "isolated build replay: fix, re-verify and the six-agent cap" \
   node --test examples/isolated-build/replay.test.js
 
-run_check "codex runner test: offline contract" \
-  bash scripts/tests/test-codex-runner.sh
 run_check "audit test: patterns and placeholder exits" \
   bash scripts/tests/test-audit-public.sh
 

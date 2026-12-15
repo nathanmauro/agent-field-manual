@@ -46,13 +46,11 @@ its review and release checks. A useful place to start is the [sample board](../
 Then follow [one round](workflows/codex-fleet.md) through the [design](concepts/fleet-execution.md),
 [fleet skill](../skills/codex-fleet/SKILL.md) or [lean workflow](../skills/codex-workflow-lean/SKILL.md).
 
-On December 14 I retired the cross-vendor channel, because I wasn't using it: the
-[hybrid build](../skills/codex-workflow-hybrid/SKILL.md), the
-[Claude launcher](../skills/claude-remote/SKILL.md), the [headless runner](../scripts/codex-runner)
-and its [contract](concepts/supervised-delegation.md). The files and tests are unchanged. The
-[run that stopped on exit code 11](../examples/supervised-delegation/) shows the contract at work,
-and [Codex from Claude](workflows/codex-from-claude.md) and
-[Claude from Codex](workflows/claude-from-codex.md) describe how the two were driven.
+On December 14 I deleted the cross-vendor channel, because I wasn't using it: the hybrid
+build, the Claude launcher, the headless Codex runner, its supervised-delegation contract, the
+example run and the two workflow pages built on them. They remain in this repo's git history.
+The archived fleet and lean build above still describe that channel; the lean build needs the
+runner, so it no longer runs as written.
 
 ## Session tools
 

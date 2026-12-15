@@ -7,6 +7,12 @@ squashed into a single sanitized root commit, so this file is now the change rec
 
 ## 2026-12-14
 
+- Deleted the cross-vendor channel I no longer use: `skills/codex-workflow-hybrid`,
+  `skills/claude-remote`, `scripts/codex-runner` and its test,
+  `docs/concepts/supervised-delegation.md`, `examples/supervised-delegation/`, and the
+  `codex-from-claude` and `claude-from-codex` workflow pages. Pointers to them are gone; the
+  archived lean build, which needed the runner, says it no longer runs as written.
+
 - The [isolated workflow](skills/isolated-workflow/SKILL.md) re-checks the final diff once after
   a fix and reports `status` and `verified`. An [offline replay](examples/isolated-build/) runs
   the real template against scripted agents, and its tests joined the public audit.
@@ -109,7 +115,7 @@ went opt-in); the worker bus and the council seat stay. The skill-registry templ
   worktrees under a dedicated shadow tree such as `$HOME/worktrees/<project>/<slug>`, and remove
   clean or merged worktrees when finished).
 - [`docs/concepts/execution-path-triage.md`](docs/concepts/execution-path-triage.md) and
-  [`skills/codex-workflow-hybrid/SKILL.md`](skills/codex-workflow-hybrid/SKILL.md): record that
+  `skills/codex-workflow-hybrid/SKILL.md`: record that
   isolated same-vendor delegation (fresh implementer, separate verifier contexts, optional
   stateless adversarial oracle) is now the default delegated build path, with cross-vendor Codex
   delegation over a supervised channel as an explicit opt-in.
@@ -123,8 +129,8 @@ transports, and skill-registry templates.
 
 - [`skills/codex-fleet/launch.sh`](skills/codex-fleet/launch.sh),
   [`skills/codex-fleet/SKILL.md`](skills/codex-fleet/SKILL.md),
-  [`docs/workflows/codex-from-claude.md`](docs/workflows/codex-from-claude.md), and
-  [`scripts/codex-runner`](scripts/codex-runner): default `CODEX_EFFORT` for unattended fleet
+  `docs/workflows/codex-from-claude.md`, and
+  `scripts/codex-runner`: default `CODEX_EFFORT` for unattended fleet
   rounds is now `high` on the standard service tier (matching `recon-workflow.js`), overridable per
   run; `codex-runner` notes that interactive `herdr-core` (`herdr-app` + `hc`) implements the same
   four-verb supervision contract over rollout JSONL.
@@ -194,11 +200,11 @@ November stack refresh: stateless specialist routing, `herdr-core` session place
   `medium` effort by default, dedicated fast/standard tiers for delegated and fleet builds, the
   2x-cost specialist isolated behind a stateless zero-tool oracle CLI rather than used as a
   multi-turn bash driver, and Gemini included under the shared rendered policy.
-- [`skills/claude-remote/SKILL.md`](skills/claude-remote/SKILL.md) and
-  [`docs/workflows/claude-from-codex.md`](docs/workflows/claude-from-codex.md) migrated from the
+- `skills/claude-remote/SKILL.md` and
+  `docs/workflows/claude-from-codex.md` migrated from the
   retired single-binary `herdr` subcommands to `herdr-app` (`tab.new` / `space.new`) plus `hc`
   (`herdr-core` `get` / `read` / `send` / `run --bg`).
-- [`skills/claude-remote/scripts/start-claude-remote`](skills/claude-remote/scripts/start-claude-remote)
+- `skills/claude-remote/scripts/start-claude-remote`
   accepts `--effort` / `CLAUDE_EFFORT` (defaulting to `medium` instead of hardcoded `max`).
 
 ## 2026-11-01
@@ -248,11 +254,11 @@ it runs in October 2026, with Codex as a first-class engine beside Claude Code.
 - README rewritten in the owner's voice as a dated portfolio: a "Current stack (as of October
   2026)" block, "What it demonstrates" with links to evidence, and "See one run".
 - Supervised delegation contract
-  ([`docs/concepts/supervised-delegation.md`](docs/concepts/supervised-delegation.md)) and the
-  public reference adapter [`scripts/codex-runner`](scripts/codex-runner) with an offline test
-  ([`scripts/tests/test-codex-runner.sh`](scripts/tests/test-codex-runner.sh)).
+  (`docs/concepts/supervised-delegation.md`) and the
+  public reference adapter `scripts/codex-runner` with an offline test
+  (`scripts/tests/test-codex-runner.sh`).
 - A recorded supervised turn, including its failure, in
-  [`examples/supervised-delegation/`](examples/supervised-delegation/).
+  `examples/supervised-delegation/`.
 - One policy, two engines
   ([`docs/concepts/one-policy-two-engines.md`](docs/concepts/one-policy-two-engines.md)) with the
   portable policy template ([`templates/portable-policy.md`](templates/portable-policy.md)).

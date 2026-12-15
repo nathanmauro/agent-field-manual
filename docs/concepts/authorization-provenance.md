@@ -59,7 +59,4 @@ complete.
 ## Related
 
 - [`templates/portable-policy.md`](../../templates/portable-policy.md), "Authorization across handoffs"
-- [`skills/claude-remote`](../../skills/claude-remote/SKILL.md), which carried this record
-  (retired 2026-12-14)
-- [Claude from Codex](../workflows/claude-from-codex.md) (retired 2026-12-14)
 - [Handoffs and continuity](handoffs-and-continuity.md)

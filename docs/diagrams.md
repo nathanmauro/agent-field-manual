@@ -186,65 +186,7 @@ Either engine can lead. Since 2026-12-14 a Claude-led build delegates to a fresh
 its own visible tab. Delegation does not transfer ownership
 of truth or authority: the request carries the human's quoted approval and nothing more, the model
 that did not write the change verifies it, fixes go back to the same delegate, and only the
-conductor touches git. See [Authorization provenance](concepts/authorization-provenance.md),
-[Codex from Claude](workflows/codex-from-claude.md), and
-[Claude from Codex](workflows/claude-from-codex.md), both retired 2026-12-14.
-
-## Supervised Delegation
-
-Retired 2026-12-14. Kept because the contract explains the
-[failed run](../examples/supervised-delegation/).
-
-```mermaid
-sequenceDiagram
-  participant Conductor as Conductor
-  participant Channel as Worker channel
-  participant Worker as Worker in workspace-write sandbox
-  participant Verifier as Verifier, the other model
-  participant Human as Human owner
-
-  Conductor->>Channel: start in the repo checkout
-  Channel-->>Conductor: worker name
-  Conductor->>Channel: send task with envelope rule and authorization record
-  Channel-->>Conductor: turn record, returned immediately
-  Channel->>Worker: deliver turn
-  Worker->>Worker: edit the working tree, .git stays read-only
-  Worker-->>Channel: final message closes with one ENVELOPE line
-  loop while exit 2 (every other exit leaves the loop)
-    Conductor->>Channel: watch the saved turn with a timeout
-    alt exit 2, timeout
-      Channel-->>Conductor: not observed yet, watch the same turn again
-    else exit 12, attention
-      Channel-->>Conductor: quiet too long, over budget, or no valid envelope
-      Conductor->>Human: notify and inspect, no automatic restart
-    else exit 10, question
-      Channel-->>Conductor: envelope status question
-      Conductor->>Human: surface the worker question
-    else exit 11, 3, 4, or 1
-      Channel-->>Conductor: failed, blocked or gone, aborted, or observation error
-      Conductor->>Human: report the observed reason
-    else exit 0, done
-      Channel-->>Conductor: envelope status done
-    end
-  end
-  opt exit 0, done (no other exit reaches verification or commit)
-    Conductor->>Verifier: verify the diff against the task
-    Verifier-->>Conductor: findings
-    opt findings need a fix
-      Conductor->>Channel: send a fix turn to the same worker
-      Conductor->>Channel: watch the new turn
-    end
-    Conductor->>Conductor: re-run verification and commit
-  end
-  Conductor->>Channel: stop
-```
-
-Send and wait are separate calls, so waiting is restartable from the turn record alone. A timeout
-means "not observed yet", never "resend", and attention means a person should look, not that the
-worker should be killed. The worker cannot write `.git`, so the conductor reviews, re-verifies,
-and commits. The full contract and exit-code table are in
-[Supervised delegation](concepts/supervised-delegation.md); a public reference adapter lives at
-[`scripts/codex-runner`](../scripts/codex-runner).
+conductor touches git. See [Authorization provenance](concepts/authorization-provenance.md).
 
 ## One Policy, Three Clients
 

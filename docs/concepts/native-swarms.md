@@ -15,8 +15,8 @@ shapes share: workers that edit files never share a checkout.
 
 Fan-out used to mean building the coordination yourself. A conductor session started workers in
 terminal panes or headless processes, sent each one a turn over a supervised channel, watched each
-turn for a terminal result, and collected the envelopes. That works, and the [supervised
-delegation](supervised-delegation.md) contract was the right shape for another vendor's client until
+turn for a terminal result, and collected the envelopes. That works, and the supervised
+delegation contract was the right shape for another vendor's client until
 I retired it on 2026-12-14. But for wide, shallow work (sweep twelve repositories for stale
 worktrees, check the status of every open branch, clean up a cloud project, walk a set of web pages)
 most of the conductor's tokens went to supervision, not to the work.
@@ -90,8 +90,6 @@ retirement review of the old one leaves two half-used paths that every agent sti
 ## Related
 
 - [Execution-path triage](execution-path-triage.md): the engine split and the native-swarm row.
-- [Supervised delegation](supervised-delegation.md): the cross-vendor worker channel, retired
-  2026-12-14.
 - [Fleet execution](fleet-execution.md): conductor-led rounds across several projects.
 - [`isolated-workflow`](../../skills/isolated-workflow/SKILL.md): the default delegated build.
 - [One policy, three clients](one-policy-two-engines.md): the rules every engine runs under.

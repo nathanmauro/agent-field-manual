@@ -31,7 +31,7 @@ only relays.
 
 ## The self-review tradeoff
 
-If correctness is high-stakes, prefer [codex-workflow-hybrid](../codex-workflow-hybrid/SKILL.md):
+If correctness is high-stakes, prefer `codex-workflow-hybrid` (deleted 2026-12-14):
 its Claude verify lens is a _different model_ checking Codex, which catches what self-review
 cannot. Here, Codex reviews its own diff: cheaper, but blind to its own blind spots. Mitigate by
 (a) running the review on a _fresh_ Codex worker with an explicitly adversarial prompt ("try to
@@ -40,8 +40,8 @@ find what is wrong; default to flagging"), and/or (b) a human review gate before
 ## The supervised Codex channel
 
 Every implementation, review, and fix turn goes through a runner that implements the
-[supervised delegation](../../docs/concepts/supervised-delegation.md) contract. The public
-reference adapter is [`scripts/codex-runner`](../../scripts/codex-runner). Start an
+supervised delegation contract. The public reference adapter, `scripts/codex-runner`, was deleted
+on 2026-12-14 and remains in git history; this archived workflow no longer runs as written. Start an
 implementation worker and a separate fresh review worker in pre-flight, and put both names in
 the template.
 

@@ -19,8 +19,6 @@
   },
   "worker": {
     "kind": "supervised-worker-adapter",
-    "contract": "docs/concepts/supervised-delegation.md",
-    "reference": "scripts/codex-runner",
     "start": "your-command start --cwd <checkout> --label <task> --effort high --tier fast",
     "send": "your-command send <name> - < task.md",
     "watch": "your-command watch <turn> --timeout 60",

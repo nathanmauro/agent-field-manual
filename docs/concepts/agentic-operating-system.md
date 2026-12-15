@@ -65,6 +65,5 @@ especially dangerous because they change the world without a reviewable record.
 - [`templates/portable-policy.md`](../../templates/portable-policy.md)
 - [`templates/skill-registry.md`](../../templates/skill-registry.md)
 - [One policy, three clients](one-policy-two-engines.md)
-- [Supervised delegation](supervised-delegation.md), retired 2026-12-14
 - [How the phone view reads several tools and checks a reply](../workflows/reply-to-a-session.md)
 - [Authorization provenance](authorization-provenance.md)

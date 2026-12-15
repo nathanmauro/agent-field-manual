@@ -60,7 +60,7 @@ Starter inputs and sanitized examples:
 **When NOT to use:**
 
 - A single project or task. Use `codex-workflow-hybrid`, which drives one Codex worker over
-  the supervised channel ([`scripts/codex-runner`](../../scripts/codex-runner)).
+  the supervised channel (`scripts/codex-runner`; both deleted 2026-12-14).
 - The same project in two live fleets. tmux sessions are run-scoped, but branches and
   working trees are per project.
 - Anything that must merge automatically outside FULL_AUTO's fail-closed gates. PLAN and DO
@@ -71,7 +71,7 @@ Starter inputs and sanitized examples:
 The shared contract for handing work to a second agent is supervised delegation
 (`docs/concepts/supervised-delegation.md`): separate send and watch, the worker's own
 transcript as the data plane, a one-line result envelope, and bounded attention. The
-reference adapter is [`scripts/codex-runner`](../../scripts/codex-runner) with the verbs
+reference adapter was `scripts/codex-runner` (deleted 2026-12-14), with the verbs
 `start`, `send`, `watch`, and `stop` and the shared exit-code table (0 done, 10 question,
 11 failed, 2 timeout, 3 blocked or gone, 4 aborted, 12 attention, 1 error).
 

@@ -34,9 +34,8 @@ thing that gets used most days:
   every other agent session in the terminal multiplexer, says where things stand, types the
   owner's words into the session that owns the work, and spawns a new tab when the work is new.
 - **Spoken replies from the transcript.** The bridge reads the brain's reply from Claude Code's own
-  transcript file, never from the screen, and the voice reads it out. Same rule as
-  [supervised delegation](concepts/supervised-delegation.md): the agent's own log is the data
-  plane.
+  transcript file, never from the screen, and the voice reads it out. The agent's own log is the
+  data plane.
 
 The brain is the piece worth copying. Voice is one way to reach it; typing into it works the same.
 
