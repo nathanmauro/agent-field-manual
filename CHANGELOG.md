@@ -5,6 +5,18 @@ All notable changes to this repo are recorded here. The format follows
 Entries before 2026-10-31 were backfilled from the git history. On 2026-11-01 the history was
 squashed into a single sanitized root commit, so this file is now the change record.
 
+## 2026-12-14
+
+- The [isolated workflow](skills/isolated-workflow/SKILL.md) re-checks the final diff once after
+  a fix and reports `status` and `verified`. An [offline replay](examples/isolated-build/) runs
+  the real template against scripted agents, and its tests joined the public audit.
+- Ported the December streamline: a shorter [shared policy](templates/portable-policy.md) whose
+  detail lives behind links, a stamp check and size meter for
+  [one policy across clients](docs/concepts/one-policy-two-engines.md), the shelf for skills with
+  almost no use ([registry](templates/skill-registry.md),
+  [kindred systems](docs/kindred-systems.md)), and the reversal on the cross-vendor worker bus in
+  [execution-path triage](docs/concepts/execution-path-triage.md).
+
 ## 2026-12-12
 
 - Mapped the [session tools](docs/guide.md#session-tools) to the questions they answer and

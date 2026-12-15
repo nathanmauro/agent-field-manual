@@ -178,6 +178,8 @@ run_check "lean tools test: offline contract" \
 
 run_check "reply replay: session changes, receipts and retries" \
   node --test examples/reply-race/replay.test.js
+run_check "isolated build replay: fix, re-verify and the six-agent cap" \
+  node --test examples/isolated-build/replay.test.js
 
 run_check "codex runner test: offline contract" \
   bash scripts/tests/test-codex-runner.sh

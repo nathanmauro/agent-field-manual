@@ -67,7 +67,7 @@ The oracle never runs inside the workflow. It is a single stateless call from th
 1. **Lock the scope:** what this phase delivers, what it defers, the allowed paths, and the
    verification command. Show the human owner the shape when it is not already settled.
 2. **Persist the plan** off-session when the build spans sessions: an issue-tracker ticket, a
-   repo plan doc, or a decision in the durable memory adapter. A ticket produced by the spec stage
+   repo plan doc, or a decision in the durable memory adapter. An issue produced by the spec stage
    is already the plan.
 3. **Branch** only when the repo's guide says so.
 4. **Quote the authorization** the work rests on into the template, so every agent can tell the
@@ -86,6 +86,16 @@ Customize [`templates/workflow.js`](templates/workflow.js) and pass it to the wo
   clean review.
 - **Fix.** One conditional agent, given the original task plus only the issues marked
   `real: true`. Agents are stateless, so restate the task; do not assume it remembers.
+- **Re-verify.** After a Fix that returns `done`, the same two lenses run once more on the final
+  diff, told which issues were fixed. Exactly one pass and no second Fix: a failing re-check goes
+  back to the main loop, so a run spends at most six agents.
+
+The result keeps the first-pass fields (`verify`, `realIssues`, `fixApplied`, `fix`) and adds
+`status` plus `verified`. Only `status: 'verified'` means the final tree passed review: no real
+issues on the first pass, or a clean `postFixVerify` after the fix. `needs-attention` means the
+Fix did not finish or `postFixRealIssues` is non-empty; `error` with `stoppedAt` means a lens
+returned no valid verdict. A fixed build is never reported from the pre-fix verdicts: the Fix
+agent rewrote the diff those verdicts judged.
 
 ### 3. Post-flight (main loop)
 
@@ -109,6 +119,15 @@ Customize [`templates/workflow.js`](templates/workflow.js) and pass it to the wo
 A workflow agent that has not finished after about 45 minutes, or shows no tool activity for
 10, gets reported: notify the human owner through the configured channel, inspect, then decide.
 Never say "it's building" and stop unless the workflow's completion notification is armed.
+
+Four rules carried over from the cross-vendor hybrid, which learned them first:
+
+- A warning is not proof of a hang: inspect before stopping or restarting, and never launch a
+  second writer while the original may still be working.
+- No custom liveness probes. Do not poll a memory store's last-seen time, scan file timestamps,
+  or write per-project heartbeat scripts. Completion always outranks quiet logs.
+- If a stage returns an error or failure, report its observed reason without guessing the cause.
+- The verify budget is the price of the independent check; don't skip it to save tokens.
 
 ## Compared with the hybrid
 

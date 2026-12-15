@@ -32,13 +32,16 @@ specified, or is not engineering work, matches nothing and goes straight to the 
 | -------------------------------------------------- | ---------------------------------------------- |
 | Fuzzy idea                                         | An interview that grills the plan              |
 | Design question that needs something runnable      | A throwaway prototype                          |
-| Multi-session build                                | A spec, then agent-ready tickets               |
-| Something broken, failing, or slow                 | A diagnosis loop                               |
-| Concrete behavior to build test-first              | Test-driven development                        |
-| Module shape, or where a seam goes                 | Module design                                  |
+| Multi-session build                                | A spec, published as one plan issue            |
 | Fuzzy terminology, or a decision worth keeping     | Domain modeling and a decision record          |
 | First-principles derivation, strategy, or red-team | A stateless specialist oracle query            |
 | A merge, rebase, or cherry-pick stopped            | Conflict resolution from hunks, not full files |
+
+Bugs, test-first work, and module design had their own rows until 2026-12-13. The skills behind
+them had zero or one use in the previous 90 days, so they moved to a shelf (see
+[Kindred Systems](../kindred-systems.md)) and the rows went with them. What replaced them is one
+line: reproduce first, then pick an engine. A shelved discipline is still loaded when the human
+asks for it by name.
 
 ### Question 2: Which engine?
 
@@ -62,9 +65,10 @@ I use a [council](council-review.md).
 A delegated build isolates the implementer in a fresh context and hands the finished diff to
 separate verifier contexts that never saw the implementer's reasoning, with a stateless
 adversarial oracle available on demand for high-stakes forks. By default this stays inside one
-model family (for example, an isolated same-vendor workflow); cross-vendor delegation to Codex
-over a [supervised channel](supervised-delegation.md) remains available as an explicit opt-in when
-second-vendor review is requested. Any client can run the gate; the question is the same across
+model family (an isolated same-vendor workflow). Codex runs only when the human names it, and
+then in its own visible terminal tab with the task as its first prompt, where the human can watch
+and steer it. That replaced a [supervised channel](supervised-delegation.md) on 2026-12-14; see
+the retirement cadence below. Any client can run the gate; the question is the same across
 clients, only the invocation syntax differs.
 
 A native swarm hands wide, shallow work to a client whose coordinator posts tasks to a shared
@@ -87,7 +91,8 @@ the work I start myself. See the [dated setup](../../README.md#current-stack).
 ### The presentation
 
 The gate shows the top two or three candidate paths, ranked, with the recommendation first. Each
-carries a one-line reason it fits and a rough cost. A candidate can be a stage discipline, an
+carries a one-line reason it fits, a rough cost, and the model and effort that should run it:
+the cheapest that does the job reliably. A candidate can be a stage discipline, an
 engine, or one followed by the other. One option is always present: **print the command, don't
 run it**, which shows the exact invocation for the chosen path and stops so the human can run it
 themselves. In a client with a structured question UI the options are selectable; otherwise they
@@ -98,12 +103,14 @@ recommends the leaner one and says why.
 
 ### Flow rules
 
-- Keep the interview, the spec, and the tickets in one unbroken context window, so the tickets
-  build on the conversation and not on a summary of it.
-- Implement each ticket from a fresh context, working from the ticket alone.
-- Tickets produced by the spec stage are already agent-ready. Hand each one straight to a build
-  engine with its full text (identifier, acceptance criteria, allowed paths, verification
-  command). Do not re-spec or re-triage it.
+- Keep the interview and the spec in one unbroken context window, so the spec builds on the
+  conversation and not on a summary of it. If the window nears its limit first, compact at the
+  nearest phase boundary with an instruction naming what the spec needs; do not push on degraded.
+- Implement each slice of the spec from a fresh context, working from the spec alone.
+- A spec slice or ticket is already agent-ready. Hand it straight to a build engine with its full
+  text (identifier, acceptance criteria, allowed paths, verification command), never a bare
+  issue number. Do not re-spec or re-triage it.
+- Work that is not a multi-session build skips the spec and is built in the interview's window.
 - A question that conversation cannot settle goes to a prototype, and the answer comes back to
   the thread.
 
@@ -113,9 +120,12 @@ A phase is a chunk of work inside a session: the interview, the build, the QA. D
 with the context at the gap between two phases, never mid-phase. Ask these in order; the first
 yes wins.
 
-1. **Continue.** Does the next phase need this one verbatim, or does it still fit in the window?
-   Continuing costs nothing and loses nothing, so rule it out first. Interview to build is the
-   standard yes.
+1. **Start fresh, or continue.** Does the next phase start a new goal, need an independent
+   review, or follow a mistake that was corrected more than once? Write a handoff and open a new
+   session: a reviewer that shares the builder's context is not independent, and a context that
+   keeps repeating a corrected mistake is carrying it. Otherwise, does the next phase need this
+   one verbatim? Continue. It costs nothing and loses nothing, so rule it out first. Interview to
+   build is the standard yes.
 2. **Clear.** Is everything here disposable for what comes next? Clearing is the cheapest move,
    but it is one-way: the reasons behind the work go with it.
 3. **Handoff.** Is the work traveling to the other engine, another repo, or a later session?
@@ -178,10 +188,18 @@ tools built mainly to drive it joined an existing watch item on a list due for r
 [supervised delegation](supervised-delegation.md), and a launcher that sprays queued tasks into
 parallel sessions. The usage data made the call early, on 2026-11-21: the fleet, the leanest
 cross-vendor build skill, and the spray launcher had zero real uses since the switch and were
-archived as reference. The worker bus stayed, because it is the only transport for the opt-in
-path and zero use under an opt-in rule is the rule working, not a dead tool. The cross-vendor
-council seat stays regardless. Count real invocations, not mentions: skill lists in system
-prompts make every tool look busy to a naive grep.
+archived as reference. The worker bus stayed, because it was the only transport for the opt-in
+path and zero use under an opt-in rule looked like the rule working, not a dead tool.
+
+That call was reversed on 2026-12-14. The worker bus, the cross-vendor build skill on top of it, and
+the launcher that started Claude from Codex were removed from the private setup, because they were
+not going to be used and every installed tool is text each agent still has to read. The opt-in path
+now opens Codex as a visible terminal tab with the task as its first prompt, which needs no
+transport of its own. The rules those tools had learned (inspect before restarting a quiet worker,
+never trust a liveness heuristic over the runner) moved into the [isolated
+workflow](../../skills/isolated-workflow/SKILL.md) rather than leaving with them. The cross-vendor
+council seat stays regardless. Count real invocations, not mentions: skill lists in system prompts
+make every tool look busy to a naive grep.
 
 ## Work Modes
 
@@ -211,6 +229,9 @@ Two guardrails keep autonomous momentum from turning into unreviewed inventory:
   When prepared items awaiting human review or submission reach the ceiling, background generation
   pauses automatically while high-priority inbound responses and explicit human picks stay live.
 
+Since 2026-12-13 the mode skill itself sits on the shelf; prototype is the default stated in
+one line of the shared policy, and the other two load when asked for by name.
+
 None of the modes grant permissions, waive required checks, or relax the
 [shared operating policy](one-policy-two-engines.md). The fleet's PLAN mode is the same idea as
 the SDLC plan gate, applied per project; see [Fleet Execution](fleet-execution.md).
@@ -227,6 +248,10 @@ Reach For / Not table from an audit of real sessions, not from a wish list, and 
 retirement check on the calendar when a row is added: if a tool or skill gets zero uses two weeks
 after receiving an explicit trigger rule, fix the trigger or take it off the active surface.
 
+Keep the gate itself small. The private version is a short skill file that maps each situation
+to one section of a linked reference, so a session loads the section it needs instead of the
+whole rubric.
+
 State the work mode once when it changes, and pass it explicitly to every delegate.
 
 ## Failure Modes
@@ -241,7 +266,8 @@ allowed to touch.
 
 ## Related
 
-- [Supervised Delegation](supervised-delegation.md): the channel a delegated build runs over.
+- [Supervised Delegation](supervised-delegation.md): the cross-vendor channel this setup used
+  until 2026-12-14.
 - [Council Review](council-review.md): the path for decisions that are costly if wrong.
 - [Handoffs and Continuity](handoffs-and-continuity.md): what a phase-boundary handoff writes.
 - [Native Swarms](native-swarms.md): board-coordinated fan-out and the isolation rule.
@@ -249,4 +275,5 @@ allowed to touch.
 - [One Policy, Three Clients](one-policy-two-engines.md): the shared rules every client triages
   under.
 - [Fleet Execution](fleet-execution.md): PLAN, DO, and FULL_AUTO across several projects.
-- [Codex from Claude](../workflows/codex-from-claude.md): the delegated-build workflow.
+- [Codex from Claude](../workflows/codex-from-claude.md): the cross-vendor build, as it ran over
+  that channel.

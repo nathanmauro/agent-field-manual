@@ -1,12 +1,12 @@
 ---
 name: council
 description: >
-  Convene the tri-agent council: fan one question out to fresh Claude, Codex, and Gemini CLI
-  calls, run an adversarial cross-review round, then moderate a neutral synthesis and a
-  numbered pick. Works from either Claude or Codex; the in-session agent moderates and is
-  never a voice. Use when the user says "$council", "/council", "convene the council", "ask all
-  three models", "council this", or wants cross-model adversarial answers to a design or
-  architecture question.
+  Convene the tri-agent council (three model families, not a panel of same-model subagents):
+  fan one question out to fresh Claude, Codex, and Gemini CLI calls, run an adversarial
+  cross-review round, then moderate a neutral synthesis and a numbered pick. Works from either
+  Claude or Codex; the in-session agent moderates and is never a voice. Use when the user says
+  "$council", "/council", "convene the council", "ask all three models", "council this", or
+  wants cross-model adversarial answers to a design or architecture question.
 ---
 
 > Public adaptation note: This skill is a sanitized public version of a private local workflow. Set your models through the client or env knobs, and replace paths, notification channels, and memory adapters with the equivalents in your own agent harness.

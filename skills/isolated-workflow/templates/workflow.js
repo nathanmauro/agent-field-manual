@@ -11,6 +11,7 @@ export const meta = {
     { title: 'Implement', detail: 'A fresh-context agent writes the code' },
     { title: 'Verify', detail: 'Separate lenses: functional + editorial' },
     { title: 'Fix', detail: 'A fresh agent fixes real issues only' },
+    { title: 'Re-verify', detail: 'Same lenses, once, on the post-fix diff' },
   ],
 };
 
@@ -121,6 +122,53 @@ function fixTask(issues) {
   ].join('\n');
 }
 
+// The Fix agent rewrites the diff the reviewers passed judgment on, so their verdicts no longer
+// describe the final tree. The re-check names what was fixed so an unresolved issue counts too.
+function reverifyPreface(issues) {
+  const list = issues.map((i, n) => n + 1 + '. ' + i.title + ' — ' + i.detail).join('\n');
+
+  return [
+    'A Fix agent changed this diff after an earlier review. Judge the FINAL diff as it is now.',
+    'The earlier review flagged these real issues; any that is still present is a real issue:',
+    list,
+    'A regression the fix introduced (for example a test that passed before and fails now) is',
+    'a real issue.',
+    '',
+  ].join('\n');
+}
+
+// One functional and one editorial lens; `stage` keeps first-pass and post-fix runs apart.
+function runLenses(stage, preface) {
+  const label = stage === 'Verify' ? 'verify' : 'reverify';
+
+  return parallel([
+    () =>
+      agent(preface + FUNCTIONAL_VERIFY, {
+        label: label + ':functional',
+        phase: stage,
+        schema: VERIFY_SCHEMA,
+        model: FAST_MODEL,
+        effort: 'medium',
+      }),
+    () =>
+      agent(preface + EDITORIAL_VERIFY, {
+        label: label + ':editorial',
+        phase: stage,
+        schema: VERIFY_SCHEMA,
+        model: JUDGMENT_MODEL,
+        effort: 'medium',
+      }),
+  ]);
+}
+
+function lensesAnswered(verdicts) {
+  return verdicts.length === 2 && verdicts.every((v) => v && Array.isArray(v.issues));
+}
+
+function realIssuesIn(verdicts) {
+  return verdicts.flatMap((v) => v.issues.filter((i) => i.real));
+}
+
 // ---- Execute ----
 phase('Implement');
 const impl = await agent(IMPLEMENT_TASK, {
@@ -137,57 +185,94 @@ if (!impl || impl.status !== 'done') {
 
 phase('Verify');
 log('Implementer finished; reviewers running: functional + editorial.');
-const verdicts = await parallel([
-  () =>
-    agent(FUNCTIONAL_VERIFY, {
-      label: 'verify:functional',
-      phase: 'Verify',
-      schema: VERIFY_SCHEMA,
-      model: FAST_MODEL,
-      effort: 'medium',
-    }),
-  () =>
-    agent(EDITORIAL_VERIFY, {
-      label: 'verify:editorial',
-      phase: 'Verify',
-      schema: VERIFY_SCHEMA,
-      model: JUDGMENT_MODEL,
-      effort: 'medium',
-    }),
-]);
+const verdicts = await runLenses('Verify', '');
 
-if (verdicts.length !== 2 || verdicts.some((v) => !v || !Array.isArray(v.issues))) {
+if (!lensesAnswered(verdicts)) {
   return {
     stoppedAt: 'Verify',
     impl,
     status: 'error',
+    verified: false,
     summary: 'A required reviewer did not return a valid verdict.',
   };
 }
 
-const realIssues = verdicts.flatMap((v) => v.issues.filter((i) => i.real));
+const realIssues = realIssuesIn(verdicts);
 
-let fix = null;
-
-if (realIssues.length) {
-  phase('Fix');
-  log(realIssues.length + ' real issue(s); a fresh agent is fixing them.');
-  fix = await agent(fixTask(realIssues), {
-    label: 'build:fix',
-    phase: 'Fix',
-    schema: BUILD_SCHEMA,
-    model: BUILD_MODEL,
-    effort: BUILD_EFFORT,
-  });
-} else {
-  log('No real issues found.');
-}
-
-return {
+const result = {
   impl,
   verify: verdicts,
   realIssuesFound: realIssues.length,
   realIssues: realIssues.map((i) => i.title),
-  fixApplied: Boolean(fix && fix.status === 'done'),
-  fix,
+  fixApplied: false,
+  fix: null,
+  postFixVerify: null,
+  postFixRealIssuesFound: 0,
+  postFixRealIssues: [],
 };
+
+if (!realIssues.length) {
+  log('No real issues found.');
+
+  return { ...result, status: 'verified', verified: true };
+}
+
+phase('Fix');
+log(realIssues.length + ' real issue(s); a fresh agent is fixing them.');
+const fix = await agent(fixTask(realIssues), {
+  label: 'build:fix',
+  phase: 'Fix',
+  schema: BUILD_SCHEMA,
+  model: BUILD_MODEL,
+  effort: BUILD_EFFORT,
+});
+
+result.fix = fix;
+result.fixApplied = Boolean(fix && fix.status === 'done');
+
+if (!result.fixApplied) {
+  return {
+    ...result,
+    status: 'needs-attention',
+    verified: false,
+    summary: 'Reviewers found real issues and the Fix agent did not finish.',
+  };
+}
+
+// Exactly one post-fix pass and no second Fix: a failing re-check goes back to the main loop
+// rather than looping fix -> verify, so the workflow always ends after at most 6 agents.
+phase('Re-verify');
+log('Fix applied; the same lenses are re-checking the final diff once.');
+const postFix = await runLenses('Re-verify', reverifyPreface(realIssues));
+
+result.postFixVerify = postFix;
+
+if (!lensesAnswered(postFix)) {
+  return {
+    ...result,
+    stoppedAt: 'Re-verify',
+    status: 'error',
+    verified: false,
+    summary: 'A required post-fix reviewer did not return a valid verdict.',
+  };
+}
+
+const postFixIssues = realIssuesIn(postFix);
+
+result.postFixRealIssuesFound = postFixIssues.length;
+result.postFixRealIssues = postFixIssues.map((i) => i.title);
+
+if (postFixIssues.length) {
+  log(postFixIssues.length + ' real issue(s) remain after the fix; returning to the main loop.');
+
+  return {
+    ...result,
+    status: 'needs-attention',
+    verified: false,
+    summary: 'The post-fix re-verification still found real issues.',
+  };
+}
+
+log('Post-fix re-verification is clean.');
+
+return { ...result, status: 'verified', verified: true };

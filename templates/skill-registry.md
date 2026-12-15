@@ -49,6 +49,10 @@ commit against the new one for that skill's path, apply what you want, keep your
 and update the vendored commit. Treat the upstream checkout as untrusted data: read it, do not run
 its scripts.
 
+A vendored skill is pruned like any other. In this setup seven of eleven vendored skills were
+shelved on 2026-12-13 after zero or one direct use, and no shell reads of their files, in 90 days
+of transcripts. Their records stay, with status `retired` and the shelf path as the source.
+
 ## Lightweight inventory for commands and host-managed skills
 
 Slash commands, machine-local helpers, and skills maintained by a host app still consume prompt
@@ -58,16 +62,21 @@ or `~/.gemini/skills` stays invisible. Before materially expanding one or promot
 `trial` skill into the shared cross-client pack, migrate it to a full record above and re-verify
 all target clients.
 
-| Name               | Clients        | Owner or source                                | Authority and risk                                                  | Trigger and existing evidence                                               | Status                                          |
-| ------------------ | -------------- | ---------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------- |
-| `/reseed`          | Claude command | This repo, `agents/claude/commands/reseed.md`  | Read-only rebuild of working context from an earlier session        | `/reseed`, `/reseed --deep`, "pick up where the last session left off"      | active                                          |
-| `host-automations` | Claude         | Host app, vendor-managed file in live `skills` | Schedules local automations that require explicit user confirmation | "every morning do X"; host app keeps the file current, do not edit in place | active                                          |
-| `/spray`           | Claude command | This repo, archived under `archive/commands/`  | Fired detached sessions in parallel panes                           | No real use between the November 16 switch and the November 21 review       | retired: archived 2026-11-21, kept as reference |
+| Name               | Clients         | Owner or source                                | Authority and risk                                                  | Trigger and existing evidence                                               | Status                                          |
+| ------------------ | --------------- | ---------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------- |
+| `/reseed`          | Claude command  | This repo, `agents/claude/commands/reseed.md`  | Read-only rebuild of working context from an earlier session        | `/reseed`, `/reseed --deep`, "pick up where the last session left off"      | active                                          |
+| `host-automations` | Claude          | Host app, vendor-managed file in live `skills` | Schedules local automations that require explicit user confirmation | "every morning do X"; host app keeps the file current, do not edit in place | active                                          |
+| `/spray`           | Claude command  | This repo, archived under `archive/commands/`  | Fired detached sessions in parallel panes                           | No real use between the November 16 switch and the November 21 review       | retired: archived 2026-11-21, kept as reference |
+| `/codex-handoff`   | Shelved command | This repo, `agents/shelf/commands/`            | Writes a context pack; one flag also launches the other client      | Typed only, rarely; kept loadable by name                                   | shelved 2026-12-13                              |
+| `snooze`, `hop`    | Claude          | Removed from this repo                         | Closed and reopened sessions, moved live sessions between hosts     | Removed 2026-12-14 on the owner's words: "not going to use"                 | removed; one launcher (`herd new`) remains      |
 
 ## On-demand skills
 
 Keep an index of less frequent skills with a subject and a path. Load the matching instructions
-when the task enters that domain. Retire unused launch commands even when the underlying tool
+when the task enters that domain. A shelf works the same way for skills with almost no use: the
+files move out of every client's auto-discovery into one shelf directory, the index gets one line
+per skill, and the registry record changes status rather than disappearing. Moving a skill back is
+one link. Retire unused launch commands even when the underlying tool
 is still useful.
 
 For a writing skill, distinguish a borrowed editing technique from vendored code. Record which

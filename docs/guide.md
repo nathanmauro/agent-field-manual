@@ -17,8 +17,9 @@ templates are the pieces you can use on yours.
 
 ## Give another agent a piece
 
-- **One change.** [Isolated build](../skills/isolated-workflow/SKILL.md) and
-  [workflow code](../skills/isolated-workflow/templates/workflow.js).
+- **One change.** [Isolated build](../skills/isolated-workflow/SKILL.md),
+  [workflow code](../skills/isolated-workflow/templates/workflow.js) and an
+  [offline replay of its review loop](../examples/isolated-build/).
 - **A broad sweep.** [Native swarms](concepts/native-swarms.md) and checkout isolation.
 - **A different client.** [Claude from Codex](workflows/claude-from-codex.md) with the
   [interactive launcher](../skills/claude-remote/SKILL.md), or

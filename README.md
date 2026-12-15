@@ -75,6 +75,22 @@ When a second agent joins, give each writer a separate checkout. Hand the review
 and the acceptance criteria. Have the coordinator try the result before it commits.
 [See the workflow](skills/isolated-workflow/SKILL.md).
 
+A fix agent finishing is not the same as the fixed diff passing review. This runs the real
+workflow template against scripted agents, offline, and shows where the two differ:
+
+```sh
+node examples/isolated-build/replay.js
+```
+
+```text
+Case                               agents fixApplied status           verified
+Reviewers find nothing             3      false      verified         true
+Fix lands, re-check is clean       6      true       verified         true
+Fix reports done, issue remains    6      true       needs-attention  false
+```
+
+[Read why the template re-checks once and stops](examples/isolated-build/).
+
 ## Current stack
 
 Reviewed December 12, 2026. These are my local choices. The templates leave the models up to you.
