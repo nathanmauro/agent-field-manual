@@ -63,7 +63,6 @@ These projects work independently. Pick the one that answers the question in fro
 | What would cleanup remove?                   | [Salvo](https://github.com/nathanmauro/salvo) animates a fictional cleanup and can preview a live Herd plan.       |
 | Which command failed?                        | [turnfold](https://github.com/nathanmauro/turnfold) reads Claude Code and Codex transcripts.                       |
 | Why did we choose this approach?             | [Black Box](https://github.com/nathanmauro/black-box) keeps decisions, evidence and handoffs for the next session. |
-| Can my Mac alert me when a turn needs input? | [Agent Signals](https://github.com/nathanmauro/agent-signals) delivers notifications and can focus a Ghostty pane. |
 
 To try the workflow without installing any of them, run the [reply replay](../examples/reply-race/)
 and compare it with the [handoff example](../examples/durable-handoff/handoff.md).
@@ -72,6 +71,7 @@ and compare it with the [handoff example](../examples/durable-handoff/handoff.md
 
 [Agent Island](https://github.com/nathanmauro/agent-island-public) is archived. It shows an earlier
 approach to the menu bar.
+Agent Signals, the Mac notifier that can focus a Ghostty pane, is paused and private for now.
 [Kindred systems](kindred-systems.md) tracks what I borrowed and where I diverged.
 
 [Back to the cover](../README.md) · [What I publish](private-public-boundary.md) ·
