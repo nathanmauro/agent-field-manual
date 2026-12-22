@@ -24,7 +24,7 @@ now account for speech and pending replies. I use the same desk from my phone, w
 
 The obvious design for voice and coding agents is a voice assistant that does the work. That is
 what Bosun started as: a standalone deck with its own agent brain, a hotkey, and a job ledger. It
-was used for nine days in October and then stopped. What replaced it is smaller, and it is the
+was used on three days in October and then stopped. What replaced it is smaller, and it is the
 thing that gets used most days:
 
 - **An open-mic voice call.** No push-to-talk. The owner talks; the voice model waits for the
@@ -133,13 +133,13 @@ What failed, plainly:
 - **The log mislabeled 36 call endings.** Each call writes two close records. In 36 calls the
   low-level one says "data channel closed", because the channel shut before the deliberate close
   finished. The summary record says why: idle (15), hang-up (12), off (5), CLI (3), or moved (1),
-  and each had Bosun's own close request within five seconds of the channel record.
+  and 32 of them had Bosun's own close request within five seconds of the channel record.
   An early count read those 36 as dropped calls, almost a third. Bosun's own broken-call event
   never fired in the window. Making the low-level record keep the real reason is still open.
 - **749 audio restarts, 639 of them in one six-minute crash loop.** On 2026-10-29 the audio
   helper crashed in a loop: 639 restarts in about six minutes across three short calls, which
   were turned off or went idle, plus 5 during the failed opens that morning. The cause was not
-  pinned down. On the other days there were 105: 68 after an audio device change and 37 after a
+  pinned down. The other 105 were not crashes: 68 after an audio device change and 37 after a
   stall.
 - **8 calls never opened.** All 8 were Bosun refusing to open on an update to its voice path that
   it had not yet been checked against.

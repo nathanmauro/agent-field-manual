@@ -25,8 +25,8 @@ personal operating context.
 
 The [session tools](guide.md#session-tools) have their own public repositories. Herd, Rex App,
 Salvo, turnfold, Black Box and Agent Signals can be named and linked here. Their public code
-does not include my live session lists, messages or handoff records. Agent Island and Agent
-Observatory remain available as archived references.
+does not include my live session lists, messages or handoff records. Agent Island remains
+available as an archived reference.
 
 Herdr, Linear, and Obsidian are third-party tools. They are named as tools, never with
 workspace, team, issue, vault, or note identifiers.

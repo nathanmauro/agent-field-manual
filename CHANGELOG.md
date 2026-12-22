@@ -5,6 +5,17 @@ All notable changes to this repo are recorded here. The format follows
 Entries before 2026-10-31 were backfilled from the git history. On 2026-11-01 the history was
 squashed into a single sanitized root commit, so this file is now the change record.
 
+## 2026-12-22
+
+- Corrected eleven claims that didn't match their source, in
+  [context budget](docs/concepts/context-budget.md),
+  [one policy across clients](docs/concepts/one-policy-two-engines.md),
+  [context guard](docs/concepts/context-guard.md),
+  [execution-path triage](docs/concepts/execution-path-triage.md),
+  [kindred systems](docs/kindred-systems.md) and [voice and Bosun](docs/voice-bosun.md). The context
+  guard page now says the rotating version was retired on 2026-12-14.
+- Removed the links to Agent Observatory.
+
 ## 2026-12-14
 
 - Deleted the cross-vendor channel I no longer use: `skills/codex-workflow-hybrid`,

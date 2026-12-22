@@ -70,9 +70,8 @@ and compare it with the [handoff example](../examples/durable-handoff/handoff.md
 
 ## Related work
 
-[Agent Island](https://github.com/nathanmauro/agent-island-public) and
-[Agent Observatory](https://github.com/nathanmauro/agent-observatory) are archived.
-They show earlier approaches to the menu bar and session history.
+[Agent Island](https://github.com/nathanmauro/agent-island-public) is archived. It shows an earlier
+approach to the menu bar.
 [Kindred systems](kindred-systems.md) tracks what I borrowed and where I diverged.
 
 [Back to the cover](../README.md) · [What I publish](private-public-boundary.md) ·

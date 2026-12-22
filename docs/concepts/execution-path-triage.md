@@ -9,9 +9,9 @@ failure; it shows up as tokens, time, and review load spent on paths that a mome
 would have ruled out.
 
 The measured case behind this doc: one run that defaulted to the heaviest workflow used about
-11.75M tokens across 317 agents and produced no diff. Research and verification accounted for 94%
-of the agents and 86% of the output. Picking the right path, which is usually a leaner one, is the
-largest cost lever in the system.
+11.75M tokens across 317 agents and crashed before it handed back a result. Research and
+verification accounted for 94% of the agents and 86% of the output. Picking the right path, which
+is usually a leaner one, is the largest cost lever in the system.
 
 The same habit shows up in smaller choices: polling by hand instead of scheduling a check,
 reading twenty files inline instead of asking one scoped subagent, or asking the human what a

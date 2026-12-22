@@ -238,10 +238,10 @@ asks which stage discipline fits (interview, prototype, spec, diagnose, test-fir
 domain modeling, stateless derivation, or conflict resolution), then which engine runs it
 (just-answer, stateless oracle, research, plan first, direct build, delegated build, or review),
 and the human owner picks from ranked options. The gate exists because one default-to-heavy run
-burned about 11.75M tokens across 317 agents and produced no diff. The working mode is chosen
-separately: `prototype` for end-to-end slices verified through use, `sdlc` for plan and review
-checkpoints, or `explore` to keep repositories read-only during first-principles synthesis with an
-anti-rabbit-hole gate on mid-task tangents.
+burned about 11.75M tokens across 317 agents and crashed before it handed back a result. The
+working mode is chosen separately: `prototype` for end-to-end slices verified through use, `sdlc`
+for plan and review checkpoints, or `explore` to keep repositories read-only during
+first-principles synthesis with an anti-rabbit-hole gate on mid-task tangents.
 
 ## Public And Private Boundary
 

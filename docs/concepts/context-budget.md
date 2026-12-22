@@ -36,7 +36,7 @@ tokens):
 | Bash                                          |                         48% |
 | Read                                          |                         35% |
 | Every MCP connector combined                  |                        3.6% |
-| Everything else (Codex shell, web, subagents) |                         13% |
+| Everything else (Codex shell, web, subagents) |                         14% |
 
 MCP is the small slice. Most context goes to shell output and file reads, which are the
 operator's own scripts and files, so they're also the easiest to change.
@@ -65,9 +65,9 @@ than guessed. They're read-only on purpose: every expensive call measured was a 
 through the shell would lose the connector's per-tool permission prompt.
 
 `tools/mcp-inventory` ranks every MCP tool in the stats by tokens against a hand-kept map of what
-replaces it. On the source machine: 38% of MCP result tokens are covered by these tools, 21% was
-a self-written server to fix at the source, 15% had an existing CLI or was retired, and 25% stays
-(browser and screenshot tools need to see the screen).
+replaces it. On the source machine: 22% of MCP result tokens are covered by these tools and another
+16% by two I haven't published, 21% was a self-written server to fix at the source, 15% had an
+existing CLI or was retired, and 25% stays (browser and screenshot tools need to see the screen).
 
 ## Fix 2: Guard the Connectors You Keep
 

@@ -9,8 +9,12 @@ design notes from a working private version.
 
 <!-- /site:summary -->
 
-These are design notes, not a drop-in tool yet. The working version runs in a private setup and
-depends on two pieces you would swap for your own: a handoff store (where a session writes what
+**Update, 2026-12-14:** I retired the rotating version described here. My guard now only warns, and
+Claude Code's native compaction is on. The limits and timings below are from the version that ran
+until then.
+
+These are design notes, not a drop-in tool. The working version ran in a private setup and
+depended on two pieces you would swap for your own: a handoff store (where a session writes what
 the next one needs) and a terminal launcher (what opens the next session). What carries over is
 the shape below, which took several rounds of real use to get right.
 

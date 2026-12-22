@@ -64,7 +64,7 @@ clients.
    first, direct build, delegated build, or review. It presents ranked options, always including
    "print the command, don't run it", and the human owner picks. The gate exists because defaulting
    to the heaviest path is expensive: one such run burned about 11.75M tokens across 317 agents and
-   produced no diff.
+   crashed before it handed back a result.
 5. `$work-mode` selects `prototype` (end-to-end slices, verified through real use), `sdlc` (plan
    and review checkpoints), or `explore` (read-only repositories for first-principles synthesis,
    explicit variable bounds, and an anti-rabbit-hole gate that parks mid-task tangents to the
@@ -85,10 +85,8 @@ clients.
    last intent, decisions, state at end, open threads. Fast (the default) reads only the target
    transcript or an existing seed and stays short. Deep uses one background pass over the full
    transcript and any directly linked handoff or decision events. Observer queries session
-   lineage and correlated events first, through
-   [Agent Observatory](https://github.com/nathanmauro/agent-observatory) (archived), for cases with
-   conflicting evidence, unclear authorship, or causes that span sessions; when that source is
-   unavailable it says so and falls back to deep. Use it after a context reset, a crash, or a
+   lineage and correlated events first, for cases with conflicting evidence, unclear authorship, or
+   causes that span sessions; when those records are unavailable it says so and falls back to deep. Use it after a context reset, a crash, or a
    declared-messy restart where handing off and starting fresh beats fighting a polluted context.
 
 ### Close

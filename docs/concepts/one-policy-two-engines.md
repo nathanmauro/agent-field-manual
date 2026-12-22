@@ -58,7 +58,7 @@ only `check --record` moves that baseline. The first version saved a new reading
 since other tools call `check` automatically, "change since" came to mean "since the last automatic
 call", which is nothing.
 
-The meter landed twelve minutes before the cut it measured. In December the shared policy went from
+The meter landed eleven minutes before the cut it measured. In December the shared policy went from
 11,991 to 6,926 bytes. Detail moved to files the policy links, each move leaving one line that says
 when to read it. The git, authority, and authorization sections stayed word for word. A red-team
 pass and a fresh reviewer then found limits that had moved behind a link, where an agent could break

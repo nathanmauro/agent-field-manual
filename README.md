@@ -49,7 +49,7 @@ one agent changed the opening shot on phones. I wanted the player with the ball 
 see and both wings still in play. [Here’s the comparison, including the test that stayed red](docs/workflows/camera-review.md).
 
 **I talk to a room full of terminals.** One session listens, finds the tab that owns the work
-and relays my words. The first version tried to do the work itself. I used it for nine days.
+and relays my words. The first version tried to do the work itself. I used it on three days.
 [Listen in on eight turns](docs/voice-bosun.md#a-real-exchange) or
 [read the dispatcher’s instructions](templates/bosun-brain/CLAUDE.md).
 
