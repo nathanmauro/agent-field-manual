@@ -5,6 +5,15 @@ All notable changes to this repo are recorded here. The format follows
 Entries before 2026-10-31 were backfilled from the git history. On 2026-11-01 the history was
 squashed into a single sanitized root commit, so this file is now the change record.
 
+## 2026-12-23
+
+- Fixed what the 12-22 pass missed. [Context budget](docs/concepts/context-budget.md) and the
+  [context guard](docs/concepts/context-guard.md) summary say the rotating guard is retired,
+  [tools](tools/README.md) claims 22% of MCP tokens instead of 38%,
+  [voice and Bosun](docs/voice-bosun.md) gives the first design three days of use throughout, and
+  [native swarms](docs/concepts/native-swarms.md) no longer lists the deleted supervised channel.
+- Removed the link to Agent Signals, which is private.
+
 ## 2026-12-22
 
 - Corrected eleven claims that didn't match their source, in
