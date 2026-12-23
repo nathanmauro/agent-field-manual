@@ -5,7 +5,7 @@
 Long sessions get vaguer well before autocompact fires, and autocompact then summarises away the
 wrong things. A context guard treats context as a budget: it measures growth from the
 statusline, marks the session due, and hands off to a fresh session at a clean break. These are
-design notes from a working private version.
+design notes from a private version that ran until 2026-12-14. My guard now only warns.
 
 <!-- /site:summary -->
 

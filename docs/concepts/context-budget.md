@@ -5,8 +5,8 @@
 Every tool result an agent reads stays in its context window for the rest of the session. This
 chapter measures where those tokens actually go across 18,873 Claude Code and Codex transcripts,
 then covers the three fixes that came out of it: small command-line tools that replace connector
-reads, a hook that trims oversized MCP results, and a context guard that rotates sessions at a
-clean break instead of letting autocompact summarise.
+reads, a hook that trims oversized MCP results, and a context guard. The guard rotated sessions at
+a clean break until I retired that part on 2026-12-14. Now it only warns.
 
 <!-- /site:summary -->
 
@@ -85,12 +85,13 @@ fact. Prefer the first wherever it exists, and keep the second as the net.
 An instruction alone didn't hold. "Never ask Gmail for full content" was followed, and still
 missed, because the bad calls left the format out.
 
-## Fix 3: Rotate, Don't Compact
+## Fix 3: Rotate Before Compaction (Retired)
 
-[Context guard](context-guard.md) watches context growth from the statusline and hands off at a
-clean break: a gate on growth since the session's first response, a ceiling on absolute size,
+I retired this one on 2026-12-14. The guard now only warns, and Claude Code's native compaction is
+on. While it ran, the [context guard](context-guard.md) watched context growth from the statusline
+and handed off at a clean break: a gate on growth since the session's first response, a ceiling on absolute size,
 fire-once markers, a frozen predecessor, and a holder protocol so background work survives the
-rotation. Those are design notes from a working private version.
+rotation. The linked page keeps the design notes.
 
 ## Code Mode, One Run
 
