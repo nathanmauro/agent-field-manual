@@ -72,9 +72,9 @@ cp mcp-equivalents.sample.json mcp-equivalents.json   # then edit
 ./mcp-inventory --markdown   # a report
 ```
 
-On the machine this came from: 38% of MCP result tokens are now covered by these tools, 21% was
-a self-written server to fix at the source, 15% had an existing CLI or was retired, and 25%
-stays (browser and screenshot tools need to see the screen).
+On the machine this came from: 22% of MCP result tokens are covered by these tools and another 16%
+by two I haven't published, 21% was a self-written server to fix at the source, 15% had an existing
+CLI or was retired, and 25% stays (browser and screenshot tools need to see the screen).
 
 ## Tests
 
