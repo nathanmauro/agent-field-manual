@@ -44,9 +44,8 @@ The split that came out of real use is a lane per engine:
 - **The primary builder owns depth.** A multi-file change in one repository that needs tests and
   review goes to the [isolated delegated build](../../skills/isolated-workflow/SKILL.md), not to a
   swarm worker.
-- **A separate reviewer can be useful.** The supervised channel and the
-  [council](council-review.md) keep a cross-vendor seat for when independent disagreement is
-  worth paying for.
+- **A separate reviewer can be useful.** The [council](council-review.md) keeps a cross-vendor
+  seat for when independent disagreement is worth paying for.
 
 ### The isolation rule
 
