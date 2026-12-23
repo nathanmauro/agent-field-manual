@@ -157,7 +157,7 @@ What failed, plainly:
   below only stopped that key's rule from swallowing a system window-tiling shortcut; it did not
   bring the key back. Open mic won, and the docs lagged.
 - **The first design went unused.** The standalone deck with its own brain and ledger logged 90
-  turns over nine days, then nothing. The dispatcher pattern replaced it because it reused the
+  turns on three days between October 14 and 22, then nothing. The dispatcher pattern replaced it because it reused the
   sessions already open on the desk instead of running a second agent beside them.
 
 What it was used for: desk status (what each session is doing), relaying decisions into
