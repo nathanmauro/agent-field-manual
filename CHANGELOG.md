@@ -13,6 +13,9 @@ squashed into a single sanitized root commit, so this file is now the change rec
   [voice and Bosun](docs/voice-bosun.md) gives the first design three days of use throughout, and
   [native swarms](docs/concepts/native-swarms.md) no longer lists the deleted supervised channel.
 - Removed the link to Agent Signals, which is private.
+- Added [bash-views](scripts/bash-views/), a one-file count of how Claude Code agents read files:
+  the Read tool against `cat`, `head` and `sed -n` in Bash. Its tests use made-up transcripts and
+  run in the public audit.
 
 ## 2026-12-22
 

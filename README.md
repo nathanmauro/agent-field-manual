@@ -48,6 +48,12 @@ a specific question when I pick up a project. [Read the memory study](docs/conce
 one agent changed the opening shot on phones. I wanted the player with the ball big enough to
 see and both wings still in play. [Here’s the comparison, including the test that stayed red](docs/workflows/camera-review.md).
 
+**My agents read a lot of files with `cat`.** Over 14 days, 74% of the calls that showed a file went
+through Bash. That's my loosest count. If I only take Bash calls that do nothing but print files
+outside temp folders, it's 35%. A log that watches only the Read tool saw 28% of the distinct files
+I could trace.
+[Run the count on your own transcripts](scripts/bash-views/).
+
 **I talk to a room full of terminals.** One session listens, finds the tab that owns the work
 and relays my words. The first version tried to do the work itself. I used it on three days.
 [Listen in on eight turns](docs/voice-bosun.md#a-real-exchange) or

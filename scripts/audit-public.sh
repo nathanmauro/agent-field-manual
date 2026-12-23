@@ -160,6 +160,8 @@ run_check "python syntax: mcp result guard" \
   py_syntax hooks/mcp-result-guard/mcp-result-guard
 run_check "python syntax: tool stats" \
   py_syntax scripts/tool-stats/tools.py
+run_check "python syntax: bash views" \
+  py_syntax scripts/bash-views/bash_views.py
 run_check "python syntax: lean tools lib" \
   py_syntax tools/lib/lean.py
 run_check "python syntax: mcp inventory" \
@@ -169,6 +171,9 @@ run_check "mcp result guard test: rewrite and trim" \
   bash hooks/mcp-result-guard/tests/test.sh
 run_check "lean tools test: offline contract" \
   bash tools/tests/test.sh
+
+run_check "bash views test: made-up transcripts" \
+  env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/bash-views
 
 run_check "reply replay: session changes, receipts and retries" \
   node --test examples/reply-race/replay.test.js
