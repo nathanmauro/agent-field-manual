@@ -5,6 +5,11 @@ All notable changes to this repo are recorded here. The format follows
 Entries before 2026-10-31 were backfilled from the git history. On 2026-11-01 the history was
 squashed into a single sanitized root commit, so this file is now the change record.
 
+## 2026-12-24
+
+- [Context budget](docs/concepts/context-budget.md) ranked a whole memory server as the second-worst
+  single tool. It was one tool on that server.
+
 ## 2026-12-23
 
 - Fixed what the 12-22 pass missed. [Context budget](docs/concepts/context-budget.md) and the

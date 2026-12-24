@@ -42,10 +42,10 @@ MCP is the small slice. Most context goes to shell output and file reads, which 
 operator's own scripts and files, so they're also the easiest to change.
 
 MCP is still 15.9M tokens, and it is uneven. Gmail search was the worst single tool (about 2M
-tokens over 503 calls), then a self-written memory server, then Gmail `get_thread`, Linear
-`list_issues` and Calendar `list_events` (about 5.5K tokens a call, because every event carries
-its HTML description, conference data and reminders). The pattern is the same throughout: the
-connector returns the API's whole object and the agent reads a few fields of it.
+tokens over 503 calls), then one tool on a self-written memory server, then Gmail `get_thread`,
+Linear `list_issues` and Calendar `list_events` (about 5.5K tokens a call, because every event
+carries its HTML description, conference data and reminders). The pattern is the same throughout:
+the connector returns the API's whole object and the agent reads a few fields of it.
 
 ## Fix 1: Own the Read Path
 
